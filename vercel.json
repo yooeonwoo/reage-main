@@ -1,0 +1,188 @@
+{
+  "framework": null,
+  "outputDirectory": "public",
+  "redirects": [
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/brand-intro.html",
+      "destination": "/reage-story.html",
+      "permanent": true
+    },
+    {
+      "source": "/reage-therapy.html",
+      "destination": "/therapy.html",
+      "permanent": true
+    },
+    {
+      "source": "/shop",
+      "destination": "/reage-device.html",
+      "permanent": true
+    },
+    {
+      "source": "/shop/",
+      "destination": "/reage-device.html",
+      "permanent": true
+    },
+    {
+      "source": "/shop.html",
+      "destination": "/reage-device.html",
+      "permanent": true
+    },
+    {
+      "source": "/product/reage-device",
+      "destination": "/reage-device.html",
+      "permanent": true
+    },
+    {
+      "source": "/product-s1.html",
+      "destination": "/product/s1-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product-m2.html",
+      "destination": "/product/m2-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product-f3.html",
+      "destination": "/product/f3-cream",
+      "permanent": true
+    },
+    {
+      "source": "/product-new1.html",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/product-new2.html",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/product-new3.html",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/product/new-product-1",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/product/new-product-2",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/product/new-product-3",
+      "destination": "/products",
+      "permanent": false
+    },
+    {
+      "source": "/login",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/signup",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/cart",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/checkout",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/mypage",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/find-id",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/find-password",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/orders",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/professional",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/admin",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/auth/callback",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/signup/confirm",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/payment/success",
+      "destination": "/preview-status.html",
+      "permanent": false
+    },
+    {
+      "source": "/payment/fail",
+      "destination": "/preview-status.html",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/",
+      "destination": "/index-main.html"
+    },
+    {
+      "source": "/products",
+      "destination": "/products.html"
+    },
+    {
+      "source": "/product/s1-cream",
+      "destination": "/product/s1-cream.html"
+    },
+    {
+      "source": "/product/m2-cream",
+      "destination": "/product/m2-cream.html"
+    },
+    {
+      "source": "/product/f3-cream",
+      "destination": "/product/f3-cream.html"
+    }
+  ]
+}

@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>레아쥬 후기 | 고객 경험 사례 REAGE</title>
+  <!-- SEO:BEGIN -->
+  <meta name="description" content="레아쥬 테라피와 기기를 경험한 실제 후기와 전후 사례를 확인하세요." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.reage.co.kr/review.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="REAGE" />
+  <meta property="og:title" content="레아쥬 후기 | 고객 경험 사례 REAGE" />
+  <meta property="og:description" content="레아쥬 테라피와 기기를 경험한 실제 후기와 전후 사례를 확인하세요." />
+  <meta property="og:url" content="https://www.reage.co.kr/review.html" />
+  <meta property="og:image" content="https://www.reage.co.kr/mainimage.png" />
+  <meta property="og:image:alt" content="레아쥬 후기 | 고객 경험 사례 REAGE" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="레아쥬 후기 | 고객 경험 사례 REAGE" />
+  <meta name="twitter:description" content="레아쥬 테라피와 기기를 경험한 실제 후기와 전후 사례를 확인하세요." />
+  <meta name="twitter:image" content="https://www.reage.co.kr/mainimage.png" />
+  <meta name="theme-color" content="#6B0F1A" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "레아쥬 후기 | 고객 경험 사례 REAGE",
+    "description": "레아쥬 테라피와 기기를 경험한 실제 후기와 전후 사례를 확인하세요.",
+    "url": "https://www.reage.co.kr/review.html",
+    "inLanguage": "ko-KR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "REAGE",
+      "url": "https://www.reage.co.kr/"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    * { word-break: keep-all; overflow-wrap: break-word; }
+    html, body { overflow-x: hidden; }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --wine: #6B0F1A; --wine-light: #8B1525;
+      --offwhite: #F7F5F2; --charcoal: #1A1412; --gold: #C8A26A;
+      --gold-light: #D4B07A; --gray: #6B6B6B; --light-gray: #E8E6E3;
+      --radius: 14px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans KR', sans-serif; background: var(--offwhite); color: var(--charcoal); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+    #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--wine), var(--gold)); z-index: 9999; }
+    #cursor-follower { position: fixed; pointer-events: none; z-index: 9998; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translate(-50%, -50%); }
+    #cursor-ring { position: fixed; pointer-events: none; z-index: 9998; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(200,162,106,0.4); transform: translate(-50%, -50%); }
+
+    .fade-in { opacity: 0; transform: translateY(32px); transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1); }
+    .fade-in.visible { opacity: 1; transform: none; }
+    .stagger-card { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .stagger-card.visible { opacity: 1; transform: none; }
+    .gold-line { width: 0; height: 2px; background: var(--gold); margin: 0 auto 20px; transition: width 0.8s cubic-bezier(0.22,1,0.36,1) 0.3s; }
+    .gold-line.visible { width: 48px; }
+
+    /* HEADER */
+    #header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(247,245,242,.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(200,162,106,.2); }
+    #header .inner { max-width: 1160px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: .18em; color: var(--wine); }
+    .logo span { color: var(--gold); }
+    nav { display: flex; align-items: stretch; }
+    .nav-item { position: relative; display: flex; align-items: center; }
+    .nav-item > a { display: flex; align-items: center; gap: 4px; padding: 0 16px; font-size: 13.5px; font-weight: 500; color: var(--charcoal); height: 72px; letter-spacing: .04em; transition: color .2s; }
+    .nav-item > a:hover, .nav-item > a.active { color: var(--wine); }
+    .arrow { display: inline-block; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 4px solid currentColor; margin-top: 2px; }
+    .nav-dropdown { display: none; position: absolute; top: 100%; left: 0; min-width: 160px; background: #fff; border-top: 2px solid var(--wine); border-radius: 0 0 10px 10px; box-shadow: 0 8px 32px rgba(26,20,18,.12); padding: 8px 0; z-index: 100; }
+    .nav-item:hover .nav-dropdown { display: block; }
+    .nav-dropdown a { display: block; padding: 10px 20px; font-size: 13px; font-weight: 500; color: var(--charcoal); border-bottom: 1px solid rgba(200,162,106,.12); transition: background .15s, color .15s; }
+    .nav-dropdown a:last-child { border-bottom: none; }
+    .nav-dropdown a:hover { background: var(--offwhite); color: var(--wine); }
+    .header-cta { display: flex; gap: 10px; }
+    .btn-primary { display: inline-flex; align-items: center; background: var(--wine); color: #fff; padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: background .25s, transform .2s; }
+    .btn-primary:hover { background: var(--wine-light); transform: translateY(-2px); }
+    .btn-outline { display: inline-flex; align-items: center; background: transparent; color: var(--wine); padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1.5px solid var(--wine); cursor: pointer; transition: background .25s, color .25s, transform .2s; }
+    .btn-outline:hover { background: var(--wine); color: #fff; transform: translateY(-2px); }
+    .btn-wine { display: inline-flex; align-items: center; gap: 8px; background: var(--wine); color: #fff; padding: 14px 32px; border-radius: 8px; font-size: 15px; font-weight: 600; border: none; cursor: pointer; transition: background .25s, transform .2s; }
+    .btn-wine:hover { background: var(--wine-light); transform: translateY(-2px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--charcoal); border-radius: 2px; }
+    .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: #fff; border-top: 1px solid var(--light-gray); padding: 20px 32px; z-index: 999; box-shadow: 0 8px 32px rgba(26,20,18,.1); }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 12px 0; font-size: 15px; font-weight: 500; border-bottom: 1px solid var(--light-gray); }
+
+    /* BREADCRUMB */
+    .breadcrumb { background: var(--charcoal); padding: 12px 0; margin-top: 72px; }
+    .breadcrumb .inner { max-width: 1160px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(247,245,242,.5); }
+    .breadcrumb a { color: rgba(247,245,242,.5); transition: color .2s; }
+    .breadcrumb a:hover { color: var(--gold); }
+    .breadcrumb .sep { color: rgba(247,245,242,.3); }
+    .breadcrumb .current { color: var(--gold); }
+
+    /* HERO */
+    #review-hero { background: var(--charcoal); padding: 100px 0 80px; text-align: center; position: relative; overflow: hidden; }
+    #review-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(107,15,26,.5) 0%, transparent 70%); }
+    .hero-inner { position: relative; z-index: 1; max-width: 760px; margin: 0 auto; }
+    .eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+    .hero-title { font-family: 'Noto Serif KR', serif; font-size: clamp(30px, 4.5vw, 52px); font-weight: 700; line-height: 1.25; color: var(--offwhite); margin-bottom: 24px; }
+    .hero-title em { color: var(--gold); font-style: normal; }
+    .hero-sub { font-size: 16px; color: rgba(247,245,242,.75); line-height: 1.85; margin-bottom: 40px; }
+    .hero-stats { display: flex; justify-content: center; gap: 60px; margin-top: 48px; }
+    .hero-stat-val { font-size: 36px; font-weight: 700; color: var(--gold); font-family: 'Noto Serif KR', serif; }
+    .hero-stat-label { font-size: 12px; color: rgba(247,245,242,.6); letter-spacing: .08em; margin-top: 4px; }
+
+    /* FILTER TABS */
+    .filter-tabs { background: #fff; border-bottom: 1px solid var(--light-gray); position: sticky; top: 72px; z-index: 100; }
+    .filter-tabs-inner { max-width: 1160px; margin: 0 auto; padding: 0 32px; display: flex; gap: 0; overflow-x: auto; }
+    .filter-tab { padding: 18px 24px; font-size: 14px; font-weight: 600; color: var(--gray); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .2s, border-color .2s; }
+    .filter-tab:hover { color: var(--charcoal); }
+    .filter-tab.active { color: var(--wine); border-bottom-color: var(--wine); }
+
+    /* REVIEW PHOTO GRID */
+    #review-photos { padding: 80px 0; background: var(--offwhite); min-height: 400px; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header h2 { font-family: 'Noto Serif KR', serif; font-size: clamp(26px, 3.5vw, 40px); font-weight: 700; color: var(--charcoal); margin-bottom: 16px; }
+    .section-header p { font-size: 16px; color: var(--gray); }
+
+    .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .photo-card { background: #fff; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--light-gray); transition: box-shadow .3s, transform .3s; cursor: pointer; }
+    .photo-card:hover { box-shadow: 0 12px 40px rgba(26,20,18,.12); transform: translateY(-4px); }
+    .photo-img { aspect-ratio: 1; overflow: hidden; background: var(--light-gray); }
+    .photo-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s; }
+    .photo-card:hover .photo-img img { transform: scale(1.05); }
+    .photo-info { padding: 14px 16px; }
+    .photo-category-badge { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .08em; padding: 3px 10px; border-radius: 20px; background: rgba(107,15,26,.08); color: var(--wine); margin-bottom: 8px; }
+    .photo-title { font-size: 13px; font-weight: 600; color: var(--charcoal); line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .photo-date { font-size: 11px; color: var(--gray); margin-top: 6px; }
+
+    /* Empty state */
+    .empty-state { text-align: center; padding: 80px 20px; color: var(--gray); }
+    .empty-state-icon { font-size: 48px; margin-bottom: 16px; opacity: 0.4; }
+    .empty-state-text { font-size: 16px; }
+
+    /* Loading */
+    .loading-state { text-align: center; padding: 80px 20px; }
+    .loading-spinner { width: 40px; height: 40px; border: 3px solid var(--light-gray); border-top-color: var(--wine); border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* Lightbox */
+    .lightbox {
+      display: none; position: fixed; inset: 0;
+      background: rgba(0,0,0,.92); z-index: 9999;
+      align-items: center; justify-content: center;
+    }
+    .lightbox.open { display: flex; animation: lbFadeIn .2s ease; }
+    @keyframes lbFadeIn { from { opacity: 0; } to { opacity: 1; } }
+    .lightbox-backdrop { position: absolute; inset: 0; cursor: zoom-out; }
+    .lightbox-inner {
+      position: relative; z-index: 1;
+      display: flex; flex-direction: column; align-items: center;
+      max-width: 92vw;
+    }
+    .lightbox-toolbar {
+      display: flex; align-items: center; justify-content: space-between;
+      width: 100%; padding: 0 0 12px; gap: 8px;
+    }
+    .lightbox-counter { color: rgba(255,255,255,.6); font-size: 13px; letter-spacing: .06em; min-width: 48px; }
+    .lightbox-caption-top {
+      font-size: 13px; color: rgba(255,255,255,.8); flex: 1; text-align: center;
+      padding: 0 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .lightbox-close {
+      background: rgba(255,255,255,.12); border: none; color: #fff;
+      font-size: 18px; cursor: pointer; line-height: 1;
+      width: 34px; height: 34px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s; flex-shrink: 0;
+    }
+    .lightbox-close:hover { background: rgba(255,255,255,.28); }
+    .lightbox-img-wrap {
+      position: relative; display: flex; align-items: center; justify-content: center;
+    }
+    .lightbox-img {
+      max-width: 88vw; max-height: 78vh;
+      object-fit: contain; border-radius: 8px;
+      box-shadow: 0 8px 48px rgba(0,0,0,.5);
+      transition: transform .28s cubic-bezier(.22,1,.36,1), opacity .18s;
+      cursor: zoom-in;
+      display: block;
+      user-select: none;
+    }
+    .lightbox-img.zoomed { transform: scale(1.85); cursor: zoom-out; }
+    .lightbox-img.slide-left { animation: slideLeft .22s ease; }
+    .lightbox-img.slide-right { animation: slideRight .22s ease; }
+    @keyframes slideLeft { from { opacity: 0; transform: translateX(40px); } to { opacity: 1; transform: translateX(0); } }
+    @keyframes slideRight { from { opacity: 0; transform: translateX(-40px); } to { opacity: 1; transform: translateX(0); } }
+    .lightbox-nav {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,.14); border: none; color: #fff;
+      font-size: 20px; cursor: pointer;
+      width: 46px; height: 46px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      transition: background .2s, transform .2s;
+      z-index: 2;
+    }
+    .lightbox-nav:hover { background: rgba(255,255,255,.3); transform: translateY(-50%) scale(1.08); }
+    .lightbox-prev { left: -60px; }
+    .lightbox-next { right: -60px; }
+    .lightbox-nav.hidden { opacity: 0; pointer-events: none; }
+    .lightbox-dots {
+      display: flex; gap: 6px; margin-top: 14px; justify-content: center; flex-wrap: wrap; max-width: 88vw;
+    }
+    .lightbox-dot {
+      width: 7px; height: 7px; border-radius: 50%;
+      background: rgba(255,255,255,.3); cursor: pointer;
+      transition: background .2s, transform .2s; flex-shrink: 0;
+    }
+    .lightbox-dot.active { background: var(--gold); transform: scale(1.35); }
+    @media (max-width: 700px) {
+      .lightbox-prev { left: -44px; }
+      .lightbox-next { right: -44px; }
+      .lightbox-nav { width: 36px; height: 36px; font-size: 16px; }
+      .lightbox-img { max-width: 92vw; max-height: 68vh; }
+    }
+
+    /* NUMBERS */
+    #review-numbers { padding: 80px 0; background: var(--wine); }
+    .numbers-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+    .number-item { text-align: center; padding: 40px 20px; border-right: 1px solid rgba(247,245,242,.15); }
+    .number-item:last-child { border-right: none; }
+    .number-val { font-size: clamp(36px, 5vw, 56px); font-weight: 700; color: var(--gold); font-family: 'Noto Serif KR', serif; }
+    .number-label { font-size: 14px; color: rgba(247,245,242,.8); margin-top: 8px; }
+
+    /* CTA */
+    #review-cta { background: var(--offwhite); padding: 100px 0; text-align: center; }
+    .cta-title { font-family: 'Noto Serif KR', serif; font-size: clamp(28px, 4vw, 44px); font-weight: 700; color: var(--charcoal); line-height: 1.35; margin-bottom: 20px; }
+    .cta-sub { font-size: 16px; color: var(--gray); line-height: 1.8; margin-bottom: 40px; }
+    .cta-btns { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+
+    /* FOOTER */
+    #footer { background: #0F0C0B; color: rgba(247,245,242,.6); padding: 60px 0 32px; }
+    .footer-inner { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 40px; align-items: flex-start; }
+    .footer-col h5 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 13px; margin-bottom: 10px; color: rgba(247,245,242,.55); transition: color .2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(247,245,242,.08); padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; flex-wrap: wrap; gap: 8px; margin-top: 40px; }
+
+    @media (max-width: 900px) {
+      nav, .header-cta { display: none; }
+      .hamburger { display: flex; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .numbers-grid { grid-template-columns: repeat(2, 1fr); }
+      .number-item:nth-child(2) { border-right: none; }
+      .number-item:nth-child(3) { border-top: 1px solid rgba(247,245,242,.15); }
+      .footer-inner { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+      .hero-stats { gap: 32px; }
+      .cta-btns { flex-direction: column; align-items: center; }
+      .footer-inner { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="cursor-follower"></div>
+<div id="cursor-ring"></div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="inner">
+    <a href="/" class="logo">RE<span>A</span>GE</a>
+    <nav>
+      <div class="nav-item">
+        <a href="reage-story.html">브랜드 <span class="arrow"></span></a>
+        <div class="nav-dropdown">
+          <a href="reage-story.html">브랜드소개</a>
+          <a href="brand-story.html">브랜드스토리</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="therapy.html">레아쥬테라피</a></div>
+      <div class="nav-item">
+        <a href="reage-device.html">제품소개 <span class="arrow"></span></a>
+        <div class="nav-dropdown" id="product-nav-dropdown">
+          <a href="reage-device.html">레아쥬기기</a>
+          <a href="product-s1.html">S1크림</a>
+          <a href="product-m2.html">M2크림</a>
+          <a href="product-f3.html">F3크림</a>
+          <a href="product-new1.html">신제품1</a>
+          <a href="product-new2.html">신제품2</a>
+          <a href="product-new3.html">신제품3</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="review.html" class="active">후기</a></div>
+      <div class="nav-item">
+        <a href="gallery.html">갤러리 <span class="arrow"></span></a>
+        <div class="nav-dropdown">
+          <a href="gallery.html">갤러리</a>
+          <a href="magazine.html">매거진</a>
+          <a href="instructor.html">인증강사</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-cta">
+      <div id="header-auth-area" style="display:flex;gap:8px;align-items:center;"></div>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="reage-story.html">브랜드소개</a>
+  <a href="brand-story.html">브랜드스토리</a>
+  <a href="therapy.html">레아쥬테라피</a>
+  <a href="reage-device.html">레아쥬기기</a>
+  <a href="review.html">후기</a>
+  <a href="gallery.html">갤러리</a>
+  <a href="magazine.html">매거진</a>
+  <a href="contact.html">도입 상담</a>
+</div>
+
+<div class="breadcrumb">
+  <div class="inner">
+    <a href="/">홈</a>
+    <span class="sep">›</span>
+    <span class="current">고객 후기</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="review-hero">
+  <div class="container">
+    <div class="hero-inner fade-in">
+      <div class="eyebrow">REAL RESULTS · 실제 고객 후기</div>
+      <div class="gold-line"></div>
+      <h1 class="hero-title">
+        숫자가 아닌,<br/><em>얼굴이 말합니다.</em>
+      </h1>
+      <p class="hero-sub">
+        레아쥬 테라피를 경험한 실제 고객들의 이야기입니다.<br/>과장 없이, 있는 그대로의 변화를 담았습니다.
+      </p>
+      <div class="hero-stats">
+        <div>
+          <div class="hero-stat-val" data-count="98">0</div>
+          <div class="hero-stat-label">% 재방문율</div>
+        </div>
+        <div>
+          <div class="hero-stat-val" data-count="1450">0</div>
+          <div class="hero-stat-label">+ 아시아 도입 현황</div>
+        </div>
+        <div>
+          <div class="hero-stat-val" data-count="4.9">0</div>
+          <div class="hero-stat-label">/ 5.0 평균 만족도</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FILTER TABS -->
+<div class="filter-tabs">
+  <div class="filter-tabs-inner">
+    <div class="filter-tab active" data-category="all" onclick="switchTab('all', this)">전체 후기</div>
+    <div class="filter-tab" data-category="before_after" onclick="switchTab('before_after', this)">비포&amp;애프터</div>
+    <div class="filter-tab" data-category="device" onclick="switchTab('device', this)">디바이스</div>
+    <div class="filter-tab" data-category="education" onclick="switchTab('education', this)">교육</div>
+    <div class="filter-tab" data-category="event" onclick="switchTab('event', this)">이벤트</div>
+    <div class="filter-tab" data-category="etc" onclick="switchTab('etc', this)">기타</div>
+  </div>
+</div>
+
+<!-- REVIEW PHOTOS -->
+<section id="review-photos">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="eyebrow" style="color:var(--wine)">CUSTOMER GALLERY</div>
+      <div class="gold-line"></div>
+      <h2 id="section-title">전체 후기</h2>
+      <p id="section-desc">레아쥬를 경험한 고객들의 실제 사진입니다.</p>
+    </div>
+    <div id="photos-container">
+      <div class="loading-state">
+        <div class="loading-spinner"></div>
+        <p style="color:var(--gray);font-size:14px;">후기를 불러오는 중...</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NUMBERS -->
+<section id="review-numbers">
+  <div class="container">
+    <div class="numbers-grid">
+      <div class="number-item fade-in">
+        <div class="number-val" data-count="98">0</div>
+        <div class="number-label">% 고객 재방문율</div>
+      </div>
+      <div class="number-item fade-in" style="transition-delay:.1s">
+        <div class="number-val" data-count="4.9">0</div>
+        <div class="number-label">/ 5.0 평균 만족도</div>
+      </div>
+      <div class="number-item fade-in" style="transition-delay:.2s">
+        <div class="number-val" data-count="1450">0</div>
+        <div class="number-label">+ 아시아 도입 현황</div>
+      </div>
+      <div class="number-item fade-in" style="transition-delay:.3s">
+        <div class="number-val" data-count="20">0</div>
+        <div class="number-label">년+ 일본 검증 기간</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="review-cta">
+  <div class="container">
+    <div class="fade-in" style="text-align:center; max-width:640px; margin:0 auto;">
+      <div class="eyebrow" style="color:var(--wine)">EXPERIENCE</div>
+      <div class="gold-line"></div>
+      <h2 class="cta-title">레아쥬를 도입하세요.</h2>
+      <p class="cta-sub">수백 명의 에스테틱이 선택한 이유가 있습니다.<br/>도입 상담을 통해 에스테틱의 미래를 함께 설계하세요.</p>
+      <div class="cta-btns">
+        <a href="contact.html" class="btn-wine" style="padding:16px 40px; font-size:16px;">도입 상담 신청</a>
+        <a href="academy.html" class="btn-outline" style="padding:15px 38px; font-size:16px;">아카데미 교육 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div style="font-size:20px;font-weight:700;letter-spacing:.18em;color:var(--wine);margin-bottom:12px;">RE<span style="color:var(--gold)">A</span>GE</div>
+        <div style="font-size:13px;line-height:1.8;color:rgba(247,245,242,.55);">
+          <strong style="color:rgba(247,245,242,.8);">COMPANY</strong><br/>
+          (주)리플런스<br/>
+          대표자 &#124; 조예나<br/>
+          주소 &#124; 06112 서울 강남구 학동로20길 19-3, 3층<br/>
+          대표 전화 &#124; <a href="tel:01096799498" style="color:rgba(247,245,242,.5);">010-9679-9498</a><br/>
+          사업자등록번호 &#124; 872-86-01179<br/>
+          개인정보보호책임자 &#124; 조예나
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>CUSTOMER CENTER</h5>
+        <p style="font-size:13px;line-height:1.8;color:rgba(247,245,242,.55);">
+          <a href="tel:01096799498" style="color:rgba(247,245,242,.7);font-size:15px;font-weight:600;">010-9679-9498</a><br/>
+          운영시간 &#124; 10:00 - 18:00<br/>
+          (토·일·공휴일 휴무)<br/><br/>
+          계좌정보 &#124; 100-033-276522<br/>
+          예금주 &#124; 주식회사리플런스
+        </p>
+      </div>
+      <div class="footer-col">
+        <h5>SNS</h5>
+        <a href="https://www.instagram.com/reage_official" target="_blank" rel="noopener">INSTAGRAM<br/>@reage_official</a>
+      </div>
+      <div class="footer-col">
+        <h5>SITE MAP</h5>
+        <a href="reage-story.html">브랜드소개</a>
+        <a href="brand-story.html">브랜드스토리</a>
+        <a href="therapy.html">레아쥬테라피</a>
+        <a href="reage-device.html">레아쥬기기</a>
+        <a href="review.html">후기</a>
+        <a href="gallery.html">갤러리</a>
+        <a href="magazine.html">매거진</a>
+        <a href="contact.html">도입 상담</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div style="font-size:12px;color:rgba(247,245,242,.4);max-width:600px;">
+        본 홈페이지의 모든 내용은 테라피·관리 정보를 목적으로 하며, 의료행위·질병 치료·의학적 효능을 주장하지 않습니다. 개인에 따라 체감 효과는 다를 수 있습니다.
+      </div>
+      <div>© 2025 REAGE. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox">
+  <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+  <div class="lightbox-inner">
+    <!-- 툴바: 카운터 + 캡션 + 닫기 -->
+    <div class="lightbox-toolbar">
+      <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+      <span class="lightbox-caption-top" id="lightbox-caption"></span>
+      <button class="lightbox-close" id="lightbox-close" aria-label="닫기">✕</button>
+    </div>
+    <!-- 이미지 + 좌우 화살표 -->
+    <div class="lightbox-img-wrap">
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="이전">&#8249;</button>
+      <img class="lightbox-img" id="lightbox-img" src="" alt="" draggable="false" />
+      <button class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="다음">&#8250;</button>
+    </div>
+    <!-- 하단 도트 -->
+    <div class="lightbox-dots" id="lightbox-dots"></div>
+  </div>
+</div>
+
+<script>
+  // ─── 탭 메타 ───────────────────────────────────────────────
+  const CATEGORY_META = {
+    all:          { label: '전체 후기',       desc: '레아쥬를 경험한 고객들의 실제 사진입니다.' },
+    before_after: { label: '비포&애프터',     desc: '시술 전후 비교 사진입니다.' },
+    device:       { label: '디바이스',        desc: '레아쥬 기기 관련 후기 사진입니다.' },
+    education:    { label: '교육',            desc: '교육 현장 사진입니다.' },
+    event:        { label: '이벤트',          desc: '이벤트 및 행사 사진입니다.' },
+    etc:          { label: '기타',            desc: '기타 후기 사진입니다.' },
+  };
+
+  const CATEGORY_LABELS = {
+    before_after: '비포&애프터',
+    device: '디바이스',
+    education: '교육',
+    event: '이벤트',
+    etc: '기타',
+  };
+
+  let currentCategory = 'all';
+
+  // ─── 날짜 포맷 ───────────────────────────────────────────────
+  function fmtDate(dateStr) {
+    const d = new Date(dateStr);
+    return d.toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' });
+  }
+
+  // ─── 탭 전환 ───────────────────────────────────────────────
+  function switchTab(category, tabEl) {
+    currentCategory = category;
+    document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+    tabEl.classList.add('active');
+    const meta = CATEGORY_META[category] || CATEGORY_META.all;
+    document.getElementById('section-title').textContent = meta.label;
+    document.getElementById('section-desc').textContent = meta.desc;
+    loadReviews(category);
+  }
+
+  // ─── DB 조회 ───────────────────────────────────────────────
+  async function loadReviews(category) {
+    const container = document.getElementById('photos-container');
+    container.innerHTML = '<div class="loading-state"><div class="loading-spinner"></div><p style="color:var(--gray);font-size:14px;">후기를 불러오는 중...</p></div>';
+
+    try {
+      const params = category === 'all'
+        ? { limit: 200 }
+        : { category, limit: 200 };
+      const batchInput = encodeURIComponent(JSON.stringify({ '0': { json: params } }));
+      const res = await fetch(`/content/empty-list.json`, { credentials: 'include' });
+      const json = await res.json();
+      const items = (Array.isArray(json) ? json[0]?.result?.data?.json?.items : json?.result?.data?.json?.items) ?? [];
+
+      renderPhotos(items);
+    } catch (e) {
+      container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">⚠️</div><p class="empty-state-text">후기를 불러오지 못했습니다.</p></div>';
+    }
+  }
+
+  // ─── 렌더링 ───────────────────────────────────────────────
+  function renderPhotos(items) {
+    const container = document.getElementById('photos-container');
+    if (!items || items.length === 0) {
+      container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📷</div><p class="empty-state-text">등록된 후기 사진이 없습니다.</p></div>';
+      return;
+    }
+
+    // 최신순 정렬
+    const sorted = [...items].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+    const grid = document.createElement('div');
+    grid.className = 'photo-grid';
+
+    sorted.forEach((item, i) => {
+      const catLabel = item.categoryLabel || CATEGORY_LABELS[item.category] || item.category;
+      const card = document.createElement('div');
+      card.className = 'photo-card stagger-card';
+      card.style.transitionDelay = (i * 0.04) + 's';
+      card.onclick = () => openLightbox(i, sorted);
+      card.innerHTML = `
+        <div class="photo-img">
+          <img src="${item.imageUrl}" alt="${item.title || catLabel}" loading="lazy" onerror="this.parentElement.innerHTML='<div style=\\'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:var(--light-gray);font-size:32px;\\'>📷</div>'" />
+        </div>
+        <div class="photo-info">
+          <span class="photo-category-badge">${catLabel}</span>
+          ${item.title ? `<div class="photo-title">${item.title}</div>` : ''}
+          <div class="photo-date">${fmtDate(item.createdAt)}</div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+
+    container.innerHTML = '';
+    container.appendChild(grid);
+
+    // 스태거 애니메이션
+    setTimeout(() => {
+      grid.querySelectorAll('.stagger-card').forEach((card, i) => {
+        setTimeout(() => card.classList.add('visible'), i * 40);
+      });
+    }, 50);
+  }
+
+  // ─── 라이트박스 (풀 기능: 네비게이션 + 줌 + 스와이프) ─────────────────
+  let lbItems = [];   // 현재 탭의 전체 아이템 배열
+  let lbIndex = 0;    // 현재 보여주는 인덱스
+  let lbZoomed = false;
+
+  function openLightbox(index, items) {
+    lbItems = items;
+    lbIndex = index;
+    lbZoomed = false;
+    renderLightbox();
+    document.getElementById('lightbox').classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+
+  function renderLightbox(direction) {
+    const item = lbItems[lbIndex];
+    if (!item) return;
+    const catLabel = item.categoryLabel || CATEGORY_LABELS[item.category] || item.category;
+    const caption = item.title || catLabel;
+    const img = document.getElementById('lightbox-img');
+    const total = lbItems.length;
+
+    // 이미지 교체 (방향 애니메이션)
+    img.classList.remove('slide-left', 'slide-right', 'zoomed');
+    lbZoomed = false;
+    if (direction === 'next') {
+      void img.offsetWidth;
+      img.classList.add('slide-left');
+    } else if (direction === 'prev') {
+      void img.offsetWidth;
+      img.classList.add('slide-right');
+    }
+    img.src = item.imageUrl;
+    img.alt = caption;
+
+    // 툴바
+    document.getElementById('lightbox-counter').textContent = total > 1 ? `${lbIndex + 1} / ${total}` : '';
+    document.getElementById('lightbox-caption').textContent = caption;
+
+    // 화살표 표시/숨김
+    const prev = document.getElementById('lightbox-prev');
+    const next = document.getElementById('lightbox-next');
+    prev.classList.toggle('hidden', total <= 1);
+    next.classList.toggle('hidden', total <= 1);
+
+    // 도트 (최대 20개까지만 표시)
+    const dotsEl = document.getElementById('lightbox-dots');
+    dotsEl.innerHTML = '';
+    if (total > 1 && total <= 20) {
+      lbItems.forEach((_, i) => {
+        const dot = document.createElement('div');
+        dot.className = 'lightbox-dot' + (i === lbIndex ? ' active' : '');
+        dot.onclick = () => { lbIndex = i; renderLightbox(); };
+        dotsEl.appendChild(dot);
+      });
+    }
+  }
+
+  function lbPrev() {
+    if (lbItems.length <= 1) return;
+    lbIndex = (lbIndex - 1 + lbItems.length) % lbItems.length;
+    renderLightbox('prev');
+  }
+
+  function lbNext() {
+    if (lbItems.length <= 1) return;
+    lbIndex = (lbIndex + 1) % lbItems.length;
+    renderLightbox('next');
+  }
+
+  function closeLightbox() {
+    document.getElementById('lightbox').classList.remove('open');
+    document.body.style.overflow = '';
+    lbZoomed = false;
+    document.getElementById('lightbox-img').classList.remove('zoomed');
+  }
+
+  // 버튼 이벤트
+  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-backdrop').addEventListener('click', closeLightbox);
+  document.getElementById('lightbox-prev').addEventListener('click', lbPrev);
+  document.getElementById('lightbox-next').addEventListener('click', lbNext);
+
+  // 이미지 클릭 → 줌 토글
+  document.getElementById('lightbox-img').addEventListener('click', function() {
+    lbZoomed = !lbZoomed;
+    this.classList.toggle('zoomed', lbZoomed);
+  });
+
+  // 키보드
+  document.addEventListener('keydown', e => {
+    const lb = document.getElementById('lightbox');
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLightbox();
+    if (e.key === 'ArrowLeft') lbPrev();
+    if (e.key === 'ArrowRight') lbNext();
+  });
+
+  // 터치 스와이프
+  (function() {
+    let touchStartX = 0;
+    const lb = document.getElementById('lightbox');
+    lb.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+    lb.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      if (Math.abs(dx) > 50) { dx < 0 ? lbNext() : lbPrev(); }
+    }, { passive: true });
+  })();
+
+  // ─── 초기 로드 ───────────────────────────────────────────────
+  loadReviews('all');
+
+  // ─── 공통 UI ───────────────────────────────────────────────
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (window.scrollY / total * 100) + '%';
+    document.getElementById('header').style.boxShadow = window.scrollY > 40 ? '0 4px 24px rgba(26,20,18,.1)' : 'none';
+  });
+
+  const follower = document.getElementById('cursor-follower');
+  const ring = document.getElementById('cursor-ring');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+  document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; follower.style.left = mouseX + 'px'; follower.style.top = mouseY + 'px'; });
+  function animateRing() { ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12; ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px'; requestAnimationFrame(animateRing); }
+  animateRing();
+
+  const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.fade-in').forEach(el => scrollObserver.observe(el));
+
+  const lineObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.gold-line').forEach(el => lineObserver.observe(el));
+
+  // Count-up
+  function countUp(el) {
+    const target = parseFloat(el.dataset.count);
+    const isDecimal = target % 1 !== 0;
+    const duration = 1800;
+    const start = performance.now();
+    function update(now) {
+      const elapsed = now - start;
+      const progress = Math.min(elapsed / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = target * eased;
+      el.textContent = isDecimal ? val.toFixed(1) : Math.round(val);
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+  }
+  const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { countUp(e.target); counterObserver.unobserve(e.target); }
+    });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('[data-count]').forEach(el => counterObserver.observe(el));
+</script>
+<script src="/header-auth.js"></script>
+<script src="/header-products.js"></script>
+<script src="i18n/review.js"></script>
+<script src="i18n/core.js"></script>
+</body>
+</html>

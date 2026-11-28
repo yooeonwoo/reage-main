@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>레아쥬 매거진 | 공식 소식</title>
+  <!-- SEO:BEGIN -->
+  <meta name="description" content="일본 뷰티 소식, 한국 에스테틱 트렌드, 레아쥬 커뮤니티를 위한 공식 매거진 콘텐츠를 확인하세요." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.reage.co.kr/magazine.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta property="og:site_name" content="REAGE" />
+  <meta property="og:title" content="레아쥬 매거진 | 공식 소식" />
+  <meta property="og:description" content="일본 뷰티 소식, 한국 에스테틱 트렌드, 레아쥬 커뮤니티를 위한 공식 매거진 콘텐츠를 확인하세요." />
+  <meta property="og:url" content="https://www.reage.co.kr/magazine.html" />
+  <meta property="og:image" content="https://www.reage.co.kr/mainimage.png" />
+  <meta property="og:image:alt" content="레아쥬 매거진 | 공식 소식" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="레아쥬 매거진 | 공식 소식" />
+  <meta name="twitter:description" content="일본 뷰티 소식, 한국 에스테틱 트렌드, 레아쥬 커뮤니티를 위한 공식 매거진 콘텐츠를 확인하세요." />
+  <meta name="twitter:image" content="https://www.reage.co.kr/mainimage.png" />
+  <meta name="theme-color" content="#6B0F1A" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "레아쥬 매거진 | 공식 소식",
+    "description": "일본 뷰티 소식, 한국 에스테틱 트렌드, 레아쥬 커뮤니티를 위한 공식 매거진 콘텐츠를 확인하세요.",
+    "url": "https://www.reage.co.kr/magazine.html",
+    "inLanguage": "ko-KR",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "REAGE",
+      "url": "https://www.reage.co.kr/"
+    }
+  }
+  </script>
+  <!-- SEO:END -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&family=Noto+Serif+KR:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── 글씨 밀림 방지 ─── */
+    * { word-break: keep-all; overflow-wrap: break-word; }
+    html, body { overflow-x: hidden; }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --wine: #6B0F1A; --wine-light: #8B1525;
+      --offwhite: #F7F5F2; --charcoal: #1A1412; --gold: #C8A26A;
+      --gold-light: #D4B07A; --gray: #6B6B6B; --light-gray: #E8E6E3;
+      --radius: 14px;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Noto Sans KR', sans-serif; background: var(--offwhite); color: var(--charcoal); font-size: 16px; line-height: 1.7; overflow-x: hidden; }
+    a { text-decoration: none; color: inherit; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 32px; }
+
+    #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: linear-gradient(90deg, var(--wine), var(--gold)); z-index: 9999; }
+    #cursor-follower { position: fixed; pointer-events: none; z-index: 9998; width: 8px; height: 8px; border-radius: 50%; background: var(--gold); transform: translate(-50%, -50%); }
+    #cursor-ring { position: fixed; pointer-events: none; z-index: 9998; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgba(200,162,106,0.4); transform: translate(-50%, -50%); }
+
+    .fade-in { opacity: 0; transform: translateY(28px); transition: opacity 0.75s cubic-bezier(0.22,1,0.36,1), transform 0.75s cubic-bezier(0.22,1,0.36,1); }
+    .fade-in.visible { opacity: 1; transform: none; }
+    .stagger-card { opacity: 0; transform: translateY(24px); transition: opacity 0.6s cubic-bezier(0.22,1,0.36,1), transform 0.6s cubic-bezier(0.22,1,0.36,1); }
+    .stagger-card.visible { opacity: 1; transform: none; }
+    .gold-line { width: 0; height: 2px; background: var(--gold); margin: 0 auto 20px; transition: width 0.8s cubic-bezier(0.22,1,0.36,1) 0.3s; }
+    .gold-line.visible { width: 48px; }
+
+    /* HEADER */
+    #header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(247,245,242,.96); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(200,162,106,.2); }
+    #header .inner { max-width: 1160px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; height: 72px; }
+    .logo { font-size: 22px; font-weight: 700; letter-spacing: .18em; color: var(--wine); }
+    .logo span { color: var(--gold); }
+    nav { display: flex; align-items: stretch; }
+    .nav-item { position: relative; display: flex; align-items: center; }
+    .nav-item > a { display: flex; align-items: center; gap: 4px; padding: 0 16px; font-size: 13.5px; font-weight: 500; color: var(--charcoal); height: 72px; letter-spacing: .04em; transition: color .2s; }
+    .nav-item > a:hover, .nav-item > a.active { color: var(--wine); }
+    .arrow { display: inline-block; width: 0; height: 0; border-left: 4px solid transparent; border-right: 4px solid transparent; border-top: 4px solid currentColor; margin-top: 2px; }
+    .nav-dropdown { display: none; position: absolute; top: 100%; left: 0; min-width: 160px; background: #fff; border-top: 2px solid var(--wine); border-radius: 0 0 10px 10px; box-shadow: 0 8px 32px rgba(26,20,18,.12); padding: 8px 0; z-index: 100; }
+    .nav-item:hover .nav-dropdown { display: block; }
+    .nav-dropdown a { display: block; padding: 10px 20px; font-size: 13px; font-weight: 500; color: var(--charcoal); border-bottom: 1px solid rgba(200,162,106,.12); transition: background .15s, color .15s; }
+    .nav-dropdown a:last-child { border-bottom: none; }
+    .nav-dropdown a:hover { background: var(--offwhite); color: var(--wine); }
+    .header-cta { display: flex; gap: 10px; }
+    .btn-primary { display: inline-flex; align-items: center; background: var(--wine); color: #fff; padding: 10px 22px; border-radius: 8px; font-size: 13px; font-weight: 600; border: none; cursor: pointer; transition: background .25s, transform .2s; }
+    .btn-primary:hover { background: var(--wine-light); transform: translateY(-2px); }
+    .btn-outline { display: inline-flex; align-items: center; background: transparent; color: var(--wine); padding: 9px 20px; border-radius: 8px; font-size: 13px; font-weight: 600; border: 1.5px solid var(--wine); cursor: pointer; transition: background .25s, color .25s, transform .2s; }
+    .btn-outline:hover { background: var(--wine); color: #fff; transform: translateY(-2px); }
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 8px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--charcoal); border-radius: 2px; }
+    .mobile-menu { display: none; position: fixed; top: 72px; left: 0; right: 0; background: #fff; border-top: 1px solid var(--light-gray); padding: 20px 32px; z-index: 999; }
+    .mobile-menu.open { display: block; }
+    .mobile-menu a { display: block; padding: 12px 0; font-size: 15px; font-weight: 500; border-bottom: 1px solid var(--light-gray); }
+
+    /* BREADCRUMB */
+    .breadcrumb { background: var(--charcoal); padding: 12px 0; margin-top: 72px; }
+    .breadcrumb .inner { max-width: 1160px; margin: 0 auto; padding: 0 32px; display: flex; align-items: center; gap: 8px; font-size: 12px; color: rgba(247,245,242,.5); }
+    .breadcrumb a { color: rgba(247,245,242,.5); transition: color .2s; }
+    .breadcrumb a:hover { color: var(--gold); }
+    .breadcrumb .sep { color: rgba(247,245,242,.3); }
+    .breadcrumb .current { color: var(--gold); }
+
+    /* HERO */
+    #mag-hero { background: var(--charcoal); padding: 80px 0 60px; text-align: center; position: relative; overflow: hidden; }
+    #mag-hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 60% 50% at 50% 50%, rgba(107,15,26,.4) 0%, transparent 70%); }
+    .hero-inner { position: relative; z-index: 1; max-width: 640px; margin: 0 auto; }
+    .eyebrow { font-size: 11px; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 12px; }
+    .hero-title { font-family: 'Noto Serif KR', serif; font-size: clamp(28px, 4vw, 48px); font-weight: 700; line-height: 1.25; color: var(--offwhite); margin-bottom: 20px; }
+    .hero-title em { color: var(--gold); font-style: normal; }
+    .hero-sub { font-size: 16px; color: rgba(247,245,242,.75); line-height: 1.85; }
+
+    /* CATEGORY TABS */
+    .mag-tabs { background: #fff; border-bottom: 1px solid var(--light-gray); position: sticky; top: 72px; z-index: 100; }
+    .mag-tabs-inner { max-width: 1160px; margin: 0 auto; padding: 0 32px; display: flex; gap: 0; overflow-x: auto; }
+    .mag-tab { padding: 18px 24px; font-size: 14px; font-weight: 600; color: var(--gray); cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap; transition: color .2s, border-color .2s; }
+    .mag-tab:hover { color: var(--charcoal); }
+    .mag-tab.active { color: var(--wine); border-bottom-color: var(--wine); }
+
+    /* FEATURED ARTICLE */
+    #featured { padding: 80px 0 60px; background: var(--offwhite); }
+    .featured-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .featured-img { border-radius: 20px; overflow: hidden; aspect-ratio: 4/3; background: var(--light-gray); display: flex; align-items: center; justify-content: center; font-size: 80px; border: 1px solid var(--light-gray); }
+    .featured-tag { font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--wine); font-weight: 700; margin-bottom: 12px; }
+    .featured-title { font-family: 'Noto Serif KR', serif; font-size: clamp(22px, 3vw, 32px); font-weight: 700; line-height: 1.4; margin-bottom: 16px; }
+    .featured-desc { font-size: 15px; color: var(--gray); line-height: 1.85; margin-bottom: 28px; }
+    .featured-meta { display: flex; align-items: center; gap: 16px; font-size: 13px; color: var(--gray); margin-bottom: 28px; }
+    .featured-meta .date { color: var(--gold); font-weight: 600; }
+    .btn-read { display: inline-flex; align-items: center; gap: 8px; background: var(--wine); color: #fff; padding: 12px 28px; border-radius: 8px; font-size: 14px; font-weight: 600; border: none; cursor: pointer; transition: background .25s, transform .2s; }
+    .btn-read:hover { background: var(--wine-light); transform: translateY(-2px); }
+
+    /* ARTICLE GRID */
+    #articles { padding: 80px 0; background: #fff; }
+    .section-header { text-align: center; margin-bottom: 56px; }
+    .section-header h2 { font-family: 'Noto Serif KR', serif; font-size: clamp(24px, 3.5vw, 36px); font-weight: 700; color: var(--charcoal); margin-bottom: 12px; }
+    .section-header p { font-size: 15px; color: var(--gray); }
+    .articles-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+    .article-card { background: var(--offwhite); border-radius: var(--radius); overflow: hidden; border: 1px solid var(--light-gray); transition: box-shadow .3s, transform .3s; cursor: pointer; }
+    .article-card:hover { box-shadow: 0 12px 40px rgba(26,20,18,.1); transform: translateY(-4px); }
+    .article-img { aspect-ratio: 16/9; background: var(--light-gray); display: flex; align-items: center; justify-content: center; font-size: 48px; }
+    .article-body { padding: 24px; }
+    .article-category { display: inline-block; font-size: 10px; font-weight: 700; letter-spacing: .1em; padding: 3px 10px; border-radius: 20px; margin-bottom: 12px; }
+    .cat-japan { background: rgba(107,15,26,.08); color: var(--wine); }
+    .cat-korea { background: rgba(200,162,106,.12); color: #8B6B2A; }
+    .cat-ai { background: rgba(26,20,18,.06); color: var(--charcoal); }
+    .cat-news { background: rgba(107,15,26,.08); color: var(--wine); }
+    .article-title { font-size: 16px; font-weight: 700; line-height: 1.45; margin-bottom: 10px; color: var(--charcoal); }
+    .article-excerpt { font-size: 13.5px; color: var(--gray); line-height: 1.7; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; margin-bottom: 16px; }
+    .article-meta { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--gray); }
+    .article-date { color: var(--gold); font-weight: 600; }
+    .article-read { color: var(--wine); font-weight: 600; }
+
+    /* NEWSLETTER */
+    #newsletter { background: var(--wine); padding: 80px 0; text-align: center; }
+    .newsletter-inner { max-width: 560px; margin: 0 auto; }
+    .newsletter-title { font-family: 'Noto Serif KR', serif; font-size: clamp(24px, 3.5vw, 36px); font-weight: 700; color: var(--offwhite); margin-bottom: 16px; }
+    .newsletter-sub { font-size: 15px; color: rgba(247,245,242,.8); margin-bottom: 32px; line-height: 1.7; }
+    .newsletter-form { display: flex; gap: 12px; max-width: 480px; margin: 0 auto; }
+    .newsletter-input { flex: 1; padding: 14px 20px; border-radius: 8px; border: 1.5px solid rgba(247,245,242,.3); background: rgba(247,245,242,.08); color: var(--offwhite); font-size: 14px; outline: none; transition: border-color .2s; }
+    .newsletter-input::placeholder { color: rgba(247,245,242,.4); }
+    .newsletter-input:focus { border-color: var(--gold); }
+    .newsletter-btn { background: var(--gold); color: var(--charcoal); padding: 14px 24px; border-radius: 8px; font-size: 14px; font-weight: 700; border: none; cursor: pointer; transition: background .2s; white-space: nowrap; }
+    .newsletter-btn:hover { background: var(--gold-light); }
+    .newsletter-note { font-size: 12px; color: rgba(247,245,242,.5); margin-top: 16px; }
+
+    /* FOOTER */
+    #footer { background: #0F0C0B; color: rgba(247,245,242,.6); padding: 60px 0 32px; }
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      align-items: flex-start;
+    }
+    .footer-brand p { font-size: 13px; line-height: 1.8; }
+    .footer-links { display: flex; gap: 60px; }
+    .footer-col h5 { font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); font-weight: 700; margin-bottom: 16px; }
+    .footer-col a { display: block; font-size: 13px; margin-bottom: 10px; color: rgba(247,245,242,.55); transition: color .2s; }
+    .footer-col a:hover { color: var(--gold); }
+    .footer-bottom { border-top: 1px solid rgba(247,245,242,.08); padding-top: 24px; display: flex; justify-content: space-between; font-size: 12px; flex-wrap: wrap; gap: 8px; }
+
+    @media (max-width: 900px) {
+      nav, .header-cta { display: none; }
+      .hamburger { display: flex; }
+      .featured-grid { grid-template-columns: 1fr; }
+      .articles-grid { grid-template-columns: 1fr 1fr; }
+      .footer-inner {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 40px;
+      align-items: flex-start;
+    }
+      .footer-links { flex-wrap: wrap; gap: 32px; }
+    }
+    @media (max-width: 600px) {
+      .container { padding: 0 20px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .newsletter-form { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div id="scroll-progress"></div>
+<div id="cursor-follower"></div>
+<div id="cursor-ring"></div>
+
+<!-- HEADER -->
+<header id="header">
+  <div class="inner">
+    <a href="/" class="logo">RE<span>A</span>GE</a>
+    <nav>
+      <div class="nav-item">
+        <a href="reage-story.html">브랜드 <span class="arrow"></span></a>
+        <div class="nav-dropdown">
+          <a href="reage-story.html">브랜드소개</a>
+          <a href="brand-story.html">브랜드스토리</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="therapy.html">레아쥬테라피</a></div>
+      <div class="nav-item">
+        <a href="reage-device.html">제품소개 <span class="arrow"></span></a>
+        <div class="nav-dropdown" id="product-nav-dropdown">
+          <a href="reage-device.html">레아쥬기기</a>
+          <a href="product-s1.html">S1크림</a>
+          <a href="product-m2.html">M2크림</a>
+          <a href="product-f3.html">F3크림</a>
+          <a href="product-new1.html">신제품1</a>
+          <a href="product-new2.html">신제품2</a>
+          <a href="product-new3.html">신제품3</a>
+        </div>
+      </div>
+      <div class="nav-item"><a href="review.html">후기</a></div>
+      <div class="nav-item">
+        <a href="gallery.html">갤러리 <span class="arrow"></span></a>
+        <div class="nav-dropdown">
+          <a href="gallery.html">갤러리</a>
+          <a href="magazine.html" class="active">매거진</a>
+          <a href="instructor.html">인증강사</a>
+        </div>
+      </div>
+    </nav>
+    <div class="header-cta">
+      <div id="header-auth-area" style="display:flex;gap:8px;align-items:center;"></div>
+    </div>
+    <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="reage-story.html">브랜드소개</a>
+  <a href="brand-story.html">브랜드스토리</a>
+  <a href="therapy.html">레아쥬테라피</a>
+  <a href="reage-device.html">레아쥬기기</a>
+  <a href="review.html">후기</a>
+  <a href="gallery.html">갤러리</a>
+  <a href="magazine.html">매거진</a>
+  <a href="contact.html">도입 상담</a>
+</div>
+
+<div class="breadcrumb">
+  <div class="inner">
+    <a href="/">홈</a>
+    <span class="sep">›</span>
+    <a href="gallery.html">갤러리</a>
+    <span class="sep">›</span>
+    <span class="current">매거진</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section id="mag-hero">
+  <div class="container">
+    <div class="hero-inner fade-in">
+      <div class="eyebrow">REAGE MAGAZINE · 레아쥬 매거진</div>
+      <div class="gold-line"></div>
+      <h1 class="hero-title">원장님과 고객을 위한<br/><em>레아쥬 소식</em></h1>
+      <p class="hero-sub">일본 최신 소식, 한국 뷰티 트렌드, AI 기술 정보 — 레아쥬 커뮤니티를 위한 큐레이션 매거진입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORY TABS -->
+
+
+<!-- FEATURED -->
+<section id="featured">
+  <div class="container">
+    <div class="featured-grid">
+      <div class="featured-img fade-in">🇯🇵</div>
+      <div class="fade-in" style="transition-delay:.15s">
+        <div class="featured-tag">🇯🇵 JAPAN SPECIAL</div>
+        <h2 class="featured-title">일본 미용 시장 2024 트렌드 리포트 — 미세전류 테라피의 부상</h2>
+        <div class="featured-meta">
+          <span class="date">2024.12</span>
+          <span>레아쥬 편집팀</span>
+          <span>읽는 시간 5분</span>
+        </div>
+        <p class="featured-desc">일본 미용 시장에서 미세전류 테라피가 주목받고 있습니다. 2024년 일본 에스테틱 업계 조사에 따르면, 올핸드 주파 미세전류 테라피 수요가 전년 대비 32% 증가했습니다. 레아쥬 원천 기술이 탄생한 일본에서의 최신 동향을 전합니다.</p>
+        <a href="#" class="btn-read">자세히 읽기 →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ARTICLES -->
+<section id="articles">
+  <div class="container">
+    <div class="section-header fade-in">
+      <div class="eyebrow" style="color:var(--wine)">LATEST ARTICLES</div>
+      <div class="gold-line"></div>
+      <h2>최신 아티클</h2>
+      <p>레아쥬 매거진 편집팀이 엄선한 최신 정보를 전달합니다.</p>
+    </div>
+    <div class="articles-grid" id="articlesGrid" style="position:relative;">
+      <!-- DB 데이터가 없을 때 표시할 빈 상태 -->
+      <div id="magazineEmpty" style="display:none; grid-column:1/-1; text-align:center; padding:80px 20px; color:var(--gray);">
+        <div style="font-size:48px; margin-bottom:16px;">📝</div>
+        <p style="font-size:16px; font-weight:500; margin-bottom:8px;">매거진 콘텐츠를 준비 중입니다.</p>
+        <p style="font-size:13px;">관리자가 글을 등록하면 이곳에 표시됩니다.</p>
+      </div>
+    </div>
+    <!-- 더보기 버튼 -->
+    <div id="loadMoreWrap" style="text-align:center; margin-top:48px;">
+      <button id="loadMoreBtn" onclick="loadMoreArticles()" style="display:inline-flex; align-items:center; gap:8px; background:transparent; color:var(--wine); padding:14px 36px; border-radius:8px; font-size:15px; font-weight:600; border:1.5px solid var(--wine); cursor:pointer; transition:background .25s, color .25s;" onmouseover="this.style.background='var(--wine)';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='var(--wine)'">더 보기 <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 2v10M2 7l5 5 5-5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section id="newsletter">
+  <div class="container">
+    <div class="newsletter-inner fade-in">
+      <div class="eyebrow" style="color:var(--gold)">NEWSLETTER</div>
+      <div class="gold-line"></div>
+      <h2 class="newsletter-title">레아쥬 매거진 구독</h2>
+      <p class="newsletter-sub">매월 일본 소식, 한국 트렌드, AI 정보를 이메일로 받아보세요.<br/>원장님과 고객 모두를 위한 큐레이션 콘텐츠입니다.</p>
+      <div class="newsletter-form">
+        <input type="email" class="newsletter-input" placeholder="이메일 주소를 입력해주세요" />
+        <button class="newsletter-btn" onclick="subscribeNewsletter()">구독하기</button>
+      </div>
+      <p class="newsletter-note">언제든지 구독 해지 가능합니다. 스팸 메일을 보내지 않습니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="footer">
+  <div class="container">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">RE<span>A</span>GE</div>
+        <div class="footer-company-h">COMPANY</div>
+        <div class="footer-info">
+          <strong>COMPANY</strong>
+          (주)리플런스<br/>
+          대표자 &#124; 조예나<br/>
+          주소 &#124; 06112 서울 강남구 학동로20길 19-3, 3층<br/>
+          대표 전화 &#124; <a href="tel:01096799498" style="color:rgba(247,245,242,.5);">010-9679-9498</a><br/>
+          사업자등록번호 &#124; 872-86-01179<br/>
+          개인정보보호책임자 &#124; 조예나
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>CUSTOMER CENTER</h5>
+        <p><a href="tel:01096799498" style="color:rgba(247,245,242,.7);font-size:15px;font-weight:600;">010-9679-9498</a><br/>
+        운영시간 &#124; 10:00 - 18:00<br/>
+        (토·일·공휴일 휴무)<br/><br/>
+        계좌정보 &#124; 100-033-276522<br/>
+        예금주 &#124; 주식회사리플런스</p>
+      </div>
+      <div class="footer-col">
+        <h5>SNS</h5>
+        <a href="https://www.instagram.com/reage_official" target="_blank" rel="noopener">INSTAGRAM<br/>@reage_official</a>
+      </div>
+      <div class="footer-col">
+        <h5>SITE MAP</h5>
+        <a href="reage-story.html">브랜드소개</a>
+        <a href="brand-story.html">브랜드스토리</a>
+        <a href="therapy.html">레아쥬테라피</a>
+        <a href="reage-device.html">레아쥬기기</a>
+        <a href="review.html">후기</a>
+        <a href="gallery.html">갤러리</a>
+        <a href="magazine.html">매거진</a>
+        <a href="instructor.html">인증강사</a>
+        <a href="contact.html">도입 상담</a>
+        <a href="contact.html?tab=intro">도입 상담</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-disclaimer">
+        본 홈페이지의 모든 내용은 테라피·관리 정보를 목적으로 하며, 의료행위·질병 치료·의학적 효능을 주장하지 않습니다. 개인에 따라 체감 효과는 다를 수 있습니다.
+      </div>
+      <div>© 2025 REAGE. All rights reserved.</div>
+    </div>
+  </div>
+</footer>
+
+<script>
+  function toggleMenu() { document.getElementById('mobileMenu').classList.toggle('open'); }
+
+  const progressBar = document.getElementById('scroll-progress');
+  window.addEventListener('scroll', () => {
+    const total = document.documentElement.scrollHeight - window.innerHeight;
+    progressBar.style.width = (window.scrollY / total * 100) + '%';
+  });
+
+  const follower = document.getElementById('cursor-follower');
+  const ring = document.getElementById('cursor-ring');
+  let mouseX = 0, mouseY = 0, ringX = 0, ringY = 0;
+  document.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; follower.style.left = mouseX + 'px'; follower.style.top = mouseY + 'px'; });
+  function animateRing() { ringX += (mouseX - ringX) * 0.12; ringY += (mouseY - ringY) * 0.12; ring.style.left = ringX + 'px'; ring.style.top = ringY + 'px'; requestAnimationFrame(animateRing); }
+  animateRing();
+
+  const scrollObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => scrollObserver.observe(el));
+
+  const lineObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.5 });
+  document.querySelectorAll('.gold-line').forEach(el => lineObserver.observe(el));
+
+  const staggerObserver = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        const parent = e.target;
+        parent.querySelectorAll('.stagger-card').forEach((card, i) => {
+          setTimeout(() => card.classList.add('visible'), i * 100);
+        });
+        staggerObserver.unobserve(parent);
+      }
+    });
+  }, { threshold: 0.05 });
+  document.querySelectorAll('#articlesGrid').forEach(el => staggerObserver.observe(el));
+
+  // 아티클 최신순 9개 제한 및 더보기
+  const ITEMS_PER_PAGE = 9;
+  let visibleCount = ITEMS_PER_PAGE;
+
+  function initArticles() {
+    const cards = Array.from(document.querySelectorAll('.article-card'));
+    // 날짜 역순으로 정렬 (data-date 없으면 담일에 삽입된 순서 유지)
+    const grid = document.getElementById('articlesGrid');
+    cards.forEach((card, i) => {
+      // 날짜를 article-date span에서 추출
+      const dateEl = card.querySelector('.article-date');
+      const dateStr = dateEl ? dateEl.textContent.replace(/\./g, '-') : '2024-01-01';
+      card.dataset.sortDate = dateStr;
+    });
+    // 날짜 내림차순 정렬
+    cards.sort((a, b) => (b.dataset.sortDate || '').localeCompare(a.dataset.sortDate || ''));
+    cards.forEach(card => grid.appendChild(card));
+    updateVisibility();
+  }
+
+  function updateVisibility() {
+    const cards = Array.from(document.querySelectorAll('.article-card'));
+    cards.forEach((card, i) => {
+      if (i < visibleCount) {
+        card.style.display = '';
+        if (!card.classList.contains('visible')) {
+          setTimeout(() => card.classList.add('visible'), (i % ITEMS_PER_PAGE) * 80);
+        }
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    const btn = document.getElementById('loadMoreBtn');
+    const wrap = document.getElementById('loadMoreWrap');
+    if (visibleCount >= cards.length) {
+      wrap.style.display = 'none';
+    } else {
+      wrap.style.display = 'block';
+    }
+  }
+
+  function loadMoreArticles() {
+    visibleCount += ITEMS_PER_PAGE;
+    updateVisibility();
+  }
+
+  // 페이지 로드 시 초기화
+  document.addEventListener('DOMContentLoaded', initArticles);
+
+  function subscribeNewsletter() {
+    const input = document.querySelector('.newsletter-input');
+    if (input.value && input.value.includes('@')) {
+      alert('구독 신청이 완료되었습니다. 감사합니다!');
+      input.value = '';
+    } else {
+      alert('올바른 이메일 주소를 입력해주세요.');
+    }
+  }
+
+  window.addEventListener('scroll', () => {
+    document.getElementById('header').style.boxShadow = window.scrollY > 40 ? '0 4px 24px rgba(26,20,18,.1)' : 'none';
+  });
+</script>
+<script src="/header-auth.js"></script>
+<script src="/header-products.js"></script>
+<script>
+// ─── DB 매거진 게시물 로드 ───
+async function loadMagazineFromDB() {
+  try {
+    const res = await fetch('/content/empty-list.json', {
+      credentials: 'include'
+    });
+    if (!res.ok) return;
+    const data = await res.json();
+    const posts = data[0]?.result?.data?.json?.items;
+
+    const grid = document.getElementById('articlesGrid');
+
+    // DB 데이터가 있으면 정적 더미 아이템 숨기기
+    if (posts && posts.length > 0) {
+      const staticItems = grid.querySelectorAll('.article-card[data-category]:not([data-category="db"])');
+      staticItems.forEach(el => el.style.display = 'none');
+    }
+
+    if (!posts || posts.length === 0) {
+      document.getElementById('magazineEmpty').style.display = 'block';
+      return;
+    }
+
+    const fragment = document.createDocumentFragment();
+    posts.forEach((post, i) => {
+      const card = document.createElement('div');
+      card.className = 'article-card stagger-card';
+      card.setAttribute('data-category', 'db');
+      card.style.transitionDelay = (i * 0.1) + 's';
+      card.style.cursor = 'pointer';
+      card.onclick = () => { window.location.href = '/magazine-detail.html?id=' + post.id; };
+      const dateStr = post.publishedAt || post.published_at || post.createdAt || post.created_at
+        ? new Date(post.publishedAt || post.published_at || post.createdAt || post.created_at)
+            .toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' })
+            .replace(/\. /g, '.').replace(/\.$/, '')
+        : '';
+      // excerpt 또는 content 앞부분 표시
+      const excerptText = post.excerpt || post.subtitle || (post.content ? post.content.replace(/<[^>]+>/g, '').substring(0, 120) + '...' : '');
+      const coverImg = post.thumbnailUrl || post.thumbnail_url || post.coverImageUrl || post.cover_image_url;
+      const catLabel = {
+        japan: '🇯🇵 일본 소식', korea: '🇰🇷 한국 소식',
+        ai: '🤖 AI·기술', news: '📰 레아주 뉴스', general: 'MAGAZINE'
+      }[post.category] || 'MAGAZINE';
+      card.innerHTML = `
+        <div class="article-img" style="${coverImg ? `background-image:url('${coverImg}');background-size:cover;background-position:center;` : ''}">${coverImg ? '' : '📝'}</div>
+        <div class="article-body">
+          <span class="article-category">${catLabel}</span>
+          <h3 class="article-title">${post.title}</h3>
+          ${excerptText ? `<p class="article-excerpt">${excerptText}</p>` : ''}
+          <div class="article-meta"><span class="article-date">${dateStr}</span><span class="article-read">읽기 →</span></div>
+        </div>`;
+      fragment.appendChild(card);
+    });
+    grid.insertBefore(fragment, grid.firstChild);
+
+    setTimeout(() => {
+      grid.querySelectorAll('.stagger-card:not(.visible)').forEach((card, i) => {
+        setTimeout(() => card.classList.add('visible'), i * 80);
+      });
+    }, 100);
+  } catch(e) {
+    console.log('Magazine DB load skipped:', e.message);
+  }
+}
+loadMagazineFromDB();
+</script>
+<script src="i18n/magazine.js"></script>
+<script src="i18n/core.js"></script>
+</body>
+</html>
