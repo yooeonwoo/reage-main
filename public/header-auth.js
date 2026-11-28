@@ -87,12 +87,21 @@
   // 장바구니 카운트
   function getCartCount() {
     try {
-      const cart = JSON.parse(localStorage.getItem('reage_cart') || '[]');
-      return cart.reduce(function (s, i) { return s + (i.quantity || 0); }, 0);
+      const cart = JSON.parse(localStorage.getItem('reage_cart_v2') || '[]');
+      return cart.reduce(function (count, item) {
+        return count + (Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 999 ? item.quantity : 0);
+      }, 0);
     } catch (e) { return 0; }
   }
 
+  var signedIn = false;
+  var mobileAccount;
+
   function renderHeaderAuth() {
+    if (mobileAccount) {
+      mobileAccount.href = signedIn ? '/mypage' : getLoginUrl();
+      mobileAccount.textContent = signedIn ? '마이페이지' : '로그인';
+    }
     const container = document.getElementById('header-auth-area');
     if (!container) return;
     const cartCount = getCartCount();
@@ -107,24 +116,52 @@
         ${cartBadge}
       </a>`;
 
-    const loginBtn = `<a href="${getLoginUrl()}" style="padding:9px 18px;border-radius:8px;border:1.5px solid #6B0F1A;background:transparent;color:#6B0F1A;font-size:13px;font-weight:600;text-decoration:none;transition:all .2s;" onmouseover="this.style.background='#6B0F1A';this.style.color='#fff'" onmouseout="this.style.background='transparent';this.style.color='#6B0F1A'">로그인</a>`;
-    container.innerHTML = cartBtn + loginBtn;
+    const loginBtn = `<a href="${signedIn ? '/mypage' : getLoginUrl()}" style="padding:9px 12px;white-space:nowrap;border-radius:8px;border:1.5px solid #6B0F1A;color:#6B0F1A;font-size:13px;font-weight:600;text-decoration:none;">${signedIn ? '마이페이지' : '로그인'}</a>`;
+    const shopLinks = '<a href="/products" style="color:#6B0F1A;white-space:nowrap;font-size:13px;font-weight:600;text-decoration:none;">일반몰</a><a href="/professional" style="color:#6B0F1A;white-space:nowrap;font-size:13px;font-weight:600;text-decoration:none;">전문가몰</a>';
+    container.innerHTML = shopLinks + cartBtn + loginBtn;
+  }
+
+  function prepareHeader() {
+    normalizeStaticNavigation();
+    var authArea = document.getElementById('header-auth-area');
+    var header = authArea && authArea.closest('header');
+    var menu = header && header.querySelector('nav');
+    if (menu && header.querySelector('.hamburger')) {
+      var mobileStyles = document.createElement('style');
+      mobileStyles.textContent = '.reage-mobile-shop {display:none} @media(max-width:900px){.reage-mobile-shop{display:block}}';
+      document.head.appendChild(mobileStyles);
+      [['/products', '일반몰'], ['/professional', '전문가몰'], ['/cart', '장바구니'], ['/login', '로그인']].forEach(function (link) {
+        var item = document.createElement('div');
+        item.className = 'nav-item reage-mobile-shop';
+        var anchor = document.createElement('a');
+        anchor.href = link[0];
+        anchor.textContent = link[1];
+        item.appendChild(anchor);
+        menu.appendChild(item);
+        if (link[0] === '/login') mobileAccount = anchor;
+      });
+    }
+    renderHeaderAuth();
+    fetch('/api/store-session', { credentials: 'same-origin' })
+      .then(function (response) { return response.ok ? response.json() : {}; })
+      .then(function (session) {
+        if (session.signedIn === true) {
+          signedIn = true;
+          renderHeaderAuth();
+        }
+      }).catch(function () {});
   }
 
   // DOM 준비 후 실행
   if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', function () {
-      normalizeStaticNavigation();
-      renderHeaderAuth();
-    });
+    document.addEventListener('DOMContentLoaded', prepareHeader);
   } else {
-    normalizeStaticNavigation();
-    renderHeaderAuth();
+    prepareHeader();
   }
 
   // 장바구니 변경 이벤트 수신
   window.addEventListener('storage', function (e) {
-    if (e.key === 'reage_cart') renderHeaderAuth();
+    if (e.key === 'reage_cart_v2') renderHeaderAuth();
   });
   // 커스텀 이벤트: 장바구니 추가 후 즉시 업데이트
   window.addEventListener('reage:cart-updated', renderHeaderAuth);
