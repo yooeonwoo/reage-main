@@ -8,7 +8,7 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
   const search = typeof q === 'string' ? q.trim().slice(0, 80) : '';
   const filter = typeof status === 'string' && isOrderStatus(status) ? status : '';
   const index = Math.min(10000, Math.max(0, Number.parseInt(page ?? '0', 10) || 0));
-  let query = db.from('reage_orders').select('id,order_number,recipient,status,total,created_at', { count: 'exact' })
+  let query = db.from('reage_orders').select('id,order_number,recipient,status,total,created_at,payment_mode', { count: 'exact' })
     .order('created_at', { ascending: false }).order('id').range(index * 20, index * 20 + 19);
   if (search) query = query.ilike('order_number', `%${search.replace(/[\\%_]/g, '\\$&')}%`);
   if (filter) query = query.eq('status', filter);
@@ -26,7 +26,7 @@ export default async function AdminOrders({ searchParams }: { searchParams: Prom
       : <div className="table-wrapper"><table><thead><tr>
         {['주문 번호','수령인','주문일','상태','주문 금액'].map(label => <th key={label} scope="col">{label}</th>)}
       </tr></thead><tbody>{data.map(row => <tr key={row.id}>
-        <td><a href={`/admin/orders/${row.id}`}>{row.order_number}</a></td><td>{row.recipient}</td>
+        <td><a href={`/admin/orders/${row.id}`}>{row.order_number}</a>{row.payment_mode === 'test' && ' (테스트)'}</td><td>{row.recipient}</td>
         <td>{new Date(row.created_at).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' })}</td>
         <td>{isOrderStatus(row.status) ? orderLabels[row.status] : row.status}</td><td>{currency.format(row.total)}</td>
       </tr>)}</tbody></table></div>}

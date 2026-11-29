@@ -38,6 +38,10 @@ function subscribe(listener: () => void) {
 const empty = () => '[]';
 const snapshot = () => JSON.stringify(readCart());
 
+export function useProfessionalCart(): CartLine[] {
+  return JSON.parse(useSyncExternalStore(subscribe, snapshot, empty));
+}
+
 export function AddToCart({ slug, min, max }: { slug: string; min: number; max: number }) {
   const [quantity, setQuantity] = useState(String(min));
   const [message, setMessage] = useState('');
@@ -61,8 +65,7 @@ export function AddToCart({ slug, min, max }: { slug: string; min: number; max: 
 }
 
 export function CartItems({ names }: { names: Record<string, string> }) {
-  const raw = useSyncExternalStore(subscribe, snapshot, empty);
-  const lines: CartLine[] = JSON.parse(raw);
+  const lines = useProfessionalCart();
   const [error, setError] = useState('');
   return <>
     {lines.length === 0 ? <p className="panel">장바구니가 비어 있습니다.</p> : <ul className="panel stack">{lines.map((line, index) => {

@@ -9,7 +9,7 @@ export default async function ShippingPage({ searchParams }: { searchParams: Pro
   const start = new Date(selected + 'T00:00:00+09:00');
   const end = new Date(start.getTime() + 86400000);
   const index = Math.min(10000, Math.max(0, Number.parseInt(page ?? '0', 10) || 0));
-  const { data, count, error } = await db.from('reage_orders').select('id,order_number,recipient,carrier,tracking_number,shipped_at', { count: 'exact' })
+  const { data, count, error } = await db.from('reage_orders').select('id,order_number,recipient,carrier,tracking_number,shipped_at,payment_mode', { count: 'exact' })
     .gte('shipped_at', start.toISOString()).lt('shipped_at', end.toISOString()).order('shipped_at', { ascending: false }).order('id').range(index * 20, index * 20 + 19);
   const link = (pageIndex: number) => `?${new URLSearchParams({ date: selected, page: String(pageIndex) })}`;
   return <><h1>배송 관리</h1><section className="panel stack">
@@ -19,7 +19,7 @@ export default async function ShippingPage({ searchParams }: { searchParams: Pro
       : <div className="table-wrapper"><table><thead><tr>
         {['주문 번호','수령인','택배사','운송장 번호','발송 시각'].map(label => <th key={label} scope="col">{label}</th>)}
       </tr></thead><tbody>{data.map(row => <tr key={row.id}>
-        <td><a href={`/admin/orders/${row.id}`}>{row.order_number}</a></td><td>{row.recipient}</td><td>{row.carrier}</td>
+        <td><a href={`/admin/orders/${row.id}`}>{row.order_number}</a>{row.payment_mode === 'test' && ' (테스트)'}</td><td>{row.recipient}</td><td>{row.carrier}</td>
         <td>{row.tracking_number}</td><td>{new Date(row.shipped_at).toLocaleTimeString('ko-KR', { timeZone: 'Asia/Seoul' })}</td>
       </tr>)}</tbody></table></div>}
     <div className="links">{index > 0 && <a href={link(index - 1)}>이전 목록</a>}{(count ?? 0) > (index + 1) * 20 && <a href={link(index + 1)}>다음 목록</a>}</div>
