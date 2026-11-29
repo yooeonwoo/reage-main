@@ -1,0 +1,35 @@
+.ops { background: #f8f8fa; min-height: 100svh; }
+.ops-header { position: sticky; top: 0; z-index: 10; background: #fff; border-bottom: 1px solid #dddce1; }
+.ops-header-inner, .ops-main { width: min(100% - 42px, 1230px); margin-inline: auto; }
+.ops-header-inner { min-height: 65px; display: flex; gap: 22px; align-items: center; }
+.ops-header-inner > a:last-child { margin-left: auto; white-space: nowrap; font-size: 14px; text-decoration: none; }
+.ops-nav { display: flex; gap: 6px; }
+.ops-nav details { position: relative; }
+.ops-nav summary { list-style: none; color: #31262b; border: 1px solid #e1dce0; padding: 7px 10px; font-size: 14px; white-space: nowrap; }
+.ops-nav summary::after { content: '▾'; margin-left: 7px; color: #77646d; }
+.ops-nav summary[data-active=true], .ops-nav details[open] summary { background: #f6ebee; color: var(--wine); }
+.ops-nav details div { position: absolute; top: 100%; min-width: 170px; background: white; border: 1px solid #e2dbe0; box-shadow: 0 10px 20px #28101918; }
+.ops-nav details div a { display: block; padding: 9px 12px; text-decoration: none; color: var(--ink); white-space: nowrap; }
+.ops-nav details div a:hover, .ops-nav details div a[aria-current] { background: #f8f1f2; color: var(--wine); }
+.ops-main { padding: 23px 0 70px; }
+.ops-main h1 { font-size: clamp(1.7rem, 3vw, 2.2rem); }
+.ops-breadcrumb { display: flex; gap: 10px; align-items: center; margin-bottom: 22px; color: var(--muted); font-size: 13px; }
+.ops-breadcrumb a { color: inherit; }
+.ops-title { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: 26px; }
+.ops-title h1 { margin-bottom: 0; }
+.ops-title label { width: min(100%, 275px); font-size: 13px; }
+.ops-group { margin-bottom: 31px; }
+.ops-group h2 { margin-bottom: 13px; padding-bottom: 9px; border-bottom: 1px solid #dfdce1; }
+.ops-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 225px), 1fr)); gap: 15px; }
+.ops-card { position: relative; display: grid; gap: 8px; align-content: start; padding: 18px 38px 18px 18px; min-height: 94px; background: #fff; border: 1px solid #e5dfe2; border-radius: 8px; color: var(--ink); text-decoration: none; }
+.ops-card:hover { border-color: #9d6574; box-shadow: 0 8px 16px #28101914; }
+.ops-card span { font-size: 13px; color: var(--muted); }
+.ops-card .ops-card-arrow { position: absolute; right: 16px; top: 18px; color: var(--wine); }
+.ops-main td { vertical-align: top; }
+.ops-main .ops-long-cell { white-space: normal; min-width: 190px; }
+@media(max-width: 720px) {
+  .ops-header-inner { flex-wrap: wrap; gap: 8px 12px; padding-block: 9px; }
+  .ops-nav { order: 1; width: 100%; flex-wrap: wrap; gap: 5px; }
+  .ops-nav summary { padding: 5px 7px; font-size: 12px; }
+  .ops-title { align-items: stretch; flex-direction: column; }
+}
