@@ -9,7 +9,8 @@ button:disabled { opacity: .55; cursor: wait; }
 .site-header { background: #fff; border-bottom: 1px solid var(--line); }
 .site-nav { max-width: 1130px; margin: auto; min-height: 64px; padding: .7rem 1.25rem; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .site-nav a { text-decoration: none; }
-.wordmark { font-family: Georgia, serif; letter-spacing: .14em; font-weight: bold; font-size: 1.5rem; }
+.wordmark { display: inline-flex; align-items: center; flex-shrink: 0; }
+.wordmark img { display: block; width: clamp(83px, 12vw, 110px); height: auto; }
 .site-nav nav, .links { display: flex; align-items: center; flex-wrap: wrap; gap: .8rem 1rem; }
 .shell { width: min(100% - 2rem, 1090px); margin: clamp(2rem, 5vw, 4rem) auto; }
 .narrow { max-width: 660px; }

@@ -14,6 +14,7 @@
 }
 
 .reage-site-header .logo { flex: none; white-space: nowrap; }
+#header .logo img { display: block; width: clamp(86px, 9vw, 116px); height: auto; }
 .reage-site-header .reage-main-nav { align-self: stretch; gap: 0; }
 .reage-site-header .header-cta,
 .reage-site-header > .inner > #header-auth-area { margin-left: auto; }
