@@ -3,7 +3,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { redirect } from 'next/navigation';
 import { field, emailPattern, loginIdPattern, localPath, type FormState } from '@/lib/forms';
-import { supabase, supabaseSettings } from '@/lib/supabase';
+import { configuredAdminLogin, supabase, supabaseSettings } from '@/lib/supabase';
 
 const termsVersion = '2026-11-28';
 
@@ -73,8 +73,9 @@ export async function logIn(_: FormState, form: FormData): Promise<FormState> {
   if (!identifier || typeof password !== 'string' || !password || password.length > 1024) return { error: '로그인 정보를 입력해 주세요.' };
   const db = await supabase();
   if (!db) return { error: '로그인 연결을 준비 중입니다.' };
-  let email = identifier;
-  if (!identifier.includes('@')) {
+  const adminLogin = configuredAdminLogin();
+  let email = adminLogin?.id === identifier ? adminLogin.email : identifier;
+  if (!email.includes('@')) {
     const config = supabaseSettings();
     const key = process.env.SUPABASE_SECRET_KEY;
     if (!config || !key) return { error: '이메일로 로그인해 주세요.' };

@@ -9,7 +9,7 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-`.env.example`을 `.env.local`로 복사해 새 `reage-main` Supabase 프로젝트 URL과 publishable key를 설정합니다. `NEXT_PUBLIC_SITE_URL`은 실제 접속 주소와 맞춥니다. 아이디 로그인에만 필요한 `SUPABASE_SECRET_KEY`는 서버 환경 변수로 설정합니다. 이메일 로그인과 가입에는 publishable key만 필요합니다.
+`.env.example`을 `.env.local`로 복사해 새 `reage-main` Supabase 프로젝트 URL과 publishable key를 설정합니다. `NEXT_PUBLIC_SITE_URL`은 실제 접속 주소와 맞춥니다. 일반 회원의 아이디 로그인에 사용하는 `SUPABASE_SECRET_KEY`는 서버 환경 변수로 설정합니다. 지정 관리자만 아이디로 로그인하도록 구성하려면 DB에 등록된 아이디와 이메일을 서버의 `REAGE_ADMIN_LOGIN_ID`, `REAGE_ADMIN_LOGIN_EMAIL`에 설정합니다. 이메일 로그인과 가입에는 publishable key만 필요합니다.
 
 정적 이전본만 보려면 `node scripts/preview.mjs`를 실행합니다.
 

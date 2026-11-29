@@ -1,6 +1,14 @@
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
+import { emailPattern, loginIdPattern } from './forms';
+
+export function configuredAdminLogin() {
+  const id = process.env.REAGE_ADMIN_LOGIN_ID?.trim().toLowerCase();
+  const email = process.env.REAGE_ADMIN_LOGIN_EMAIL?.trim().toLowerCase();
+  if (id && email && loginIdPattern.test(id) && emailPattern.test(email)) return { id, email };
+  return null;
+}
 
 export function supabaseSettings() {
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

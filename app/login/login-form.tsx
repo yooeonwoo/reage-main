@@ -4,16 +4,16 @@ import { useActionState } from 'react';
 import { logIn } from '@/app/auth-actions';
 import { Feedback } from '@/app/ui';
 
-export function LoginForm({ returnTo, usernameEnabled }: { returnTo: string; usernameEnabled: boolean }) {
+export function LoginForm({ returnTo, loginIdScope }: { returnTo: string; loginIdScope: 'all' | 'admin' | 'email' }) {
   const [state, action, pending] = useActionState(logIn, {});
-  const identifier = usernameEnabled ? '아이디 또는 이메일' : '이메일';
+  const identifier = { all: '아이디 또는 이메일', admin: '이메일 또는 관리자 아이디', email: '이메일' }[loginIdScope];
   const query = new URLSearchParams({ returnTo }).toString();
   return <>
     <form action={action} className="reage-auth-form">
       <input type="hidden" name="returnTo" value={returnTo} />
       <label className="reage-auth-field">
         <span>{identifier}</span>
-        <input name="identifier" type={usernameEnabled ? 'text' : 'email'} autoComplete="username" autoCapitalize="none"
+        <input name="identifier" type={loginIdScope === 'email' ? 'email' : 'text'} autoComplete="username" autoCapitalize="none"
           spellCheck={false} placeholder={identifier} maxLength={254} required />
       </label>
       <label className="reage-auth-field">
