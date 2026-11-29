@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import { StoreFrame } from '@/app/ui';
-import { currency, getCatalog, type Channel, type Offer } from '@/lib/catalog';
+import { currency, getProfessionalCatalog, type Offer } from '@/lib/catalog';
 import { AddToCart } from '@/app/cart/cart-client';
 
 function pricing(offer: Offer) {
@@ -10,14 +10,13 @@ function pricing(offer: Offer) {
   </span>;
 }
 
-export async function Catalog({ channel }: { channel: Channel }) {
-  const { items, unavailable } = await getCatalog(channel);
-  const base = channel === 'professional' ? '/professional/products' : '/products';
-  return <StoreFrame title={channel === 'professional' ? '전문가몰' : '일반몰'}>
+export async function Catalog() {
+  const { items, unavailable } = await getProfessionalCatalog();
+  return <StoreFrame title="전문가몰">
     {unavailable ? <p className="message error" role="alert">상품을 불러올 수 없습니다. 잠시 후 다시 시도해 주세요.</p>
       : items.length === 0 ? <p className="panel">현재 판매 중인 상품이 없습니다.</p>
       : <div className="catalog">{items.map(({ product, offer }) => <article className="panel product-card" key={product.slug}>
-        <a href={`${base}/${product.slug}`}>
+        <a href={`/professional/products/${product.slug}`}>
           {product.images[0] && <img className="product-image" src={product.images[0]} alt={product.name} loading="lazy" />}
           <h2>{product.name}</h2>
         </a>
@@ -27,13 +26,13 @@ export async function Catalog({ channel }: { channel: Channel }) {
   </StoreFrame>;
 }
 
-export async function CatalogDetail({ channel, slug }: { channel: Channel; slug: string }) {
-  const { items: [item], unavailable } = await getCatalog(channel, slug);
+export async function CatalogDetail({ slug }: { slug: string }) {
+  const { items: [item], unavailable } = await getProfessionalCatalog(slug);
   if (unavailable) return <StoreFrame title="상품 상세"><p role="alert" className="message error">상품을 불러올 수 없습니다.</p></StoreFrame>;
   if (!item) notFound();
   const { product, offer } = item;
   return <StoreFrame title={product.name}>
-    <nav aria-label="상품 위치"><a href={channel === 'professional' ? '/professional' : '/products'}>상품 목록</a></nav>
+    <nav aria-label="상품 위치"><a href="/professional">상품 목록</a></nav>
     <section className="panel product-hero">
       <div>{product.images[0] && <img className="product-image" src={product.images[0]} alt={product.name} />}</div>
       <div className="stack">
@@ -41,7 +40,7 @@ export async function CatalogDetail({ channel, slug }: { channel: Channel; slug:
         {pricing(offer)}
         {product.summary && <p>{product.summary}</p>}
         {product.stock >= offer.min_quantity
-          ? <AddToCart channel={channel} slug={product.slug} min={offer.min_quantity} max={Math.min(product.stock, offer.max_quantity)} />
+          ? <AddToCart slug={product.slug} min={offer.min_quantity} max={Math.min(product.stock, offer.max_quantity)} />
           : <p className="message">구매 가능 수량이 없습니다.</p>}
       </div>
     </section>

@@ -23,6 +23,6 @@ export default async function BusinessPage({ searchParams }: { searchParams: Pro
         </section>}
         {(!application || application.status === 'rejected') && <BusinessForm defaults={application ?? undefined} />}
       </>}
-    <p><a href="/products">일반몰 둘러보기</a></p>
+    <p><a href="/">레아쥬 홈페이지</a></p>
   </StoreFrame>;
 }

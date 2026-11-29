@@ -8,7 +8,8 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
   const { q, status, saved, page } = await searchParams;
   const search = typeof q === 'string' ? q.trim().slice(0, 100) : '';
   const index = Math.min(10000, Math.max(0, Number.parseInt(page ?? '0', 10) || 0));
-  let query = db.from('reage_products').select('slug,product_code,name,category,stock,status,reage_offers(channel,price,sale_price,visible)', { count: 'exact' })
+  let query = db.from('reage_products').select('slug,product_code,name,category,stock,status,reage_offers(price,sale_price,visible)', { count: 'exact' })
+    .eq('reage_offers.channel', 'professional')
     .order('updated_at', { ascending: false }).order('slug').range(index * 20, index * 20 + 19);
   if (search) query = query.ilike('name', `%${search.replace(/[\\%_]/g, '\\$&')}%`);
   if (status && Object.hasOwn(statusLabels, status)) query = query.eq('status', status);
@@ -29,15 +30,15 @@ export default async function AdminProductsPage({ searchParams }: { searchParams
       {error ? <p className="message error" role="alert">상품을 불러올 수 없습니다.</p>
         : !data?.length ? <p>표시할 상품이 없습니다.</p>
         : <div className="table-wrapper"><table>
-          <thead><tr>{['상품명', '코드', '카테고리', '재고', '상태', '일반몰', '전문가몰'].map((name) => <th key={name} scope="col">{name}</th>)}</tr></thead>
-          <tbody>{data.map((item) => <tr key={item.slug}>
+          <thead><tr>{['상품명', '코드', '카테고리', '재고', '상태', '전문가몰 가격'].map((name) => <th key={name} scope="col">{name}</th>)}</tr></thead>
+          <tbody>{data.map((item) => {
+            const offer = item.reage_offers[0];
+            return <tr key={item.slug}>
             <td><a href={`/admin/products/${item.slug}/edit`}>{item.name}</a></td><td>{item.product_code}</td><td>{item.category}</td>
             <td>{item.stock}</td><td>{statusLabels[item.status]}</td>
-            {['general', 'professional'].map((channel) => {
-              const offer = item.reage_offers.find((value) => value.channel === channel);
-              return <td key={channel}>{offer?.visible && item.status === 'active' ? currency.format(offer.sale_price ?? offer.price) : '숨김'}</td>;
-            })}
-          </tr>)}</tbody>
+            <td>{offer?.visible && item.status === 'active' ? currency.format(offer.sale_price ?? offer.price) : '숨김'}</td>
+          </tr>;
+          })}</tbody>
         </table></div>}
       <div className="links">{index > 0 && <a href={pageLink(index - 1)}>이전 목록</a>}{(count ?? 0) > (index + 1) * 20 && <a href={pageLink(index + 1)}>다음 목록</a>}</div>
     </section>

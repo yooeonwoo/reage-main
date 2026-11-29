@@ -7,7 +7,6 @@ const config = JSON.parse(await readFile(new URL("../reference/legacy-routes.jso
 const root = resolve(fileURLToPath(new URL("../public/", import.meta.url)));
 const redirects = new Map(config.redirects.map((route) => [route.source, route]));
 const rewrites = new Map(config.rewrites.map((route) => [route.source, route.destination]));
-rewrites.set("/products", "/products.html");
 for (const path of ["/login", "/signup", "/mypage", "/professional", "/admin", "/cart", "/checkout", "/orders"]) {
   redirects.set(path, { destination: "/preview-status.html", permanent: false });
 }

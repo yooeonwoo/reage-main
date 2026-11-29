@@ -6,8 +6,8 @@ import type { FormState } from '@/lib/forms';
 import type { Offer, Product } from '@/lib/catalog';
 import { uploadProductImage } from './actions';
 
-export function ProductForm({ item, offers, categories, save }: {
-  item?: Product; offers: Offer[]; categories: string[];
+export function ProductForm({ item, offer, categories, save }: {
+  item?: Product; offer?: Offer; categories: string[];
   save: (state: FormState, form: FormData) => Promise<FormState>;
 }) {
   const [state, action, saving] = useActionState(save, {});
@@ -62,20 +62,15 @@ export function ProductForm({ item, offers, categories, save }: {
       <Feedback error={uploadError} />
       <label>이미지 주소 (한 줄에 하나, 첫 번째가 대표 이미지)<textarea name="images" rows={4} value={images} onChange={(e) => setImages(e.target.value)} /></label>
     </section>
-    <div className="grid">
-      {(['general', 'professional'] as const).map((channel) => {
-        const offer = offers.find((value) => value.channel === channel);
-        return <fieldset className="panel stack" key={channel}><legend>{channel === 'general' ? '일반몰 판매 설정' : '전문가몰 판매 설정'}</legend>
-          <label className="check"><input type="checkbox" name={`${channel}_visible`} defaultChecked={offer?.visible} />이 판매 채널에 노출</label>
-          <label>정가 (원)<input name={`${channel}_price`} type="number" min={0} max={2147483647} defaultValue={offer?.price ?? 0} required /></label>
-          <label>할인가 (원)<input name={`${channel}_sale`} type="number" min={0} max={2147483647} defaultValue={offer?.sale_price ?? ''} /></label>
-          <div className="grid">
-            <label>최소 구매 수량<input name={`${channel}_min`} type="number" min={1} max={999} defaultValue={offer?.min_quantity ?? 1} required /></label>
-            <label>최대 구매 수량<input name={`${channel}_max`} type="number" min={1} max={999} defaultValue={offer?.max_quantity ?? 99} required /></label>
-          </div>
-        </fieldset>;
-      })}
-    </div>
+    <fieldset className="panel stack"><legend>전문가몰 판매 설정</legend>
+      <label className="check"><input type="checkbox" name="visible" defaultChecked={offer?.visible} />전문가몰에 노출</label>
+      <div className="grid">
+        <label>정가 (원)<input name="price" type="number" min={0} max={2147483647} defaultValue={offer?.price ?? 0} required /></label>
+        <label>할인가 (원)<input name="sale" type="number" min={0} max={2147483647} defaultValue={offer?.sale_price ?? ''} /></label>
+        <label>최소 구매 수량<input name="min" type="number" min={1} max={999} defaultValue={offer?.min_quantity ?? 1} required /></label>
+        <label>최대 구매 수량<input name="max" type="number" min={1} max={999} defaultValue={offer?.max_quantity ?? 99} required /></label>
+      </div>
+    </fieldset>
     <Feedback {...state} />
     <div className="links"><button disabled={saving || uploading}>{saving ? '상품 저장 중' : '상품 저장'}</button><a href="/admin/products">목록으로</a></div>
   </form>;

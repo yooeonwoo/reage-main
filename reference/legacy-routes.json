@@ -52,32 +52,32 @@
     },
     {
       "source": "/product-new1.html",
-      "destination": "/products",
+      "destination": "/reage-device.html#cream-products",
       "permanent": false
     },
     {
       "source": "/product-new2.html",
-      "destination": "/products",
+      "destination": "/reage-device.html#cream-products",
       "permanent": false
     },
     {
       "source": "/product-new3.html",
-      "destination": "/products",
+      "destination": "/reage-device.html#cream-products",
       "permanent": false
     },
     {
       "source": "/product/new-product-1",
-      "destination": "/products",
+      "destination": "/reage-device.html#cream-products",
       "permanent": false
     },
     {
       "source": "/product/new-product-2",
-      "destination": "/products",
+      "destination": "/reage-device.html#cream-products",
       "permanent": false
     },
     {
       "source": "/product/new-product-3",
-      "destination": "/products",
+      "destination": "/reage-device.html#cream-products",
       "permanent": false
     },
     {

@@ -5,5 +5,5 @@ export const metadata = { title: '전문가몰' };
 
 export default async function ProfessionalPage() {
   await requireProfessional();
-  return <Catalog channel="professional" />;
+  return <Catalog />;
 }

@@ -42,28 +42,22 @@ export async function saveProduct(original: string | null, _: FormState, form: F
       !['active', 'draft', 'archived'].includes(status) || images.length > 8 || images.some((url) => url.length > 1500 || !isPublicImageUrl(url))) {
     return { error: '상품 기본 정보, 이미지 주소, 재고 및 상태를 확인해 주세요.' };
   }
-  const offers = [];
-  for (const channel of ['general', 'professional']) {
-    const price = number(form, `${channel}_price`, 0, 2147483647);
-    const saleInput = field(form, `${channel}_sale`);
-    const sale_price = saleInput ? number(form, `${channel}_sale`, 0, price ?? 0) : null;
-    const min_quantity = number(form, `${channel}_min`, 1, 999);
-    const max_quantity = number(form, `${channel}_max`, min_quantity ?? 1, 999);
-    const visible = form.has(`${channel}_visible`);
-    if (price === null || (saleInput && sale_price === null) || min_quantity === null || max_quantity === null) {
-      return { error: `${channel === 'general' ? '일반몰' : '전문가몰'} 가격과 구매 가능 수량을 확인해 주세요.` };
-    }
-    offers.push({ channel, price, sale_price, min_quantity, max_quantity, visible });
+  const price = number(form, 'price', 0, 2147483647);
+  const saleInput = field(form, 'sale');
+  const sale_price = saleInput ? number(form, 'sale', 0, price ?? 0) : null;
+  const min_quantity = number(form, 'min', 1, 999);
+  const max_quantity = number(form, 'max', min_quantity ?? 1, 999);
+  const visible = form.has('visible');
+  if (price === null || (saleInput && sale_price === null) || min_quantity === null || max_quantity === null) {
+    return { error: '전문가몰 가격과 구매 가능 수량을 확인해 주세요.' };
   }
   const result = await db.rpc('reage_save_product', {
     product: { slug, product_code, name, category, summary, description, status, images, stock },
-    offers, creating: original === null,
+    offers: [{ channel: 'professional', price, sale_price, min_quantity, max_quantity, visible }], creating: original === null,
   });
   if (result.error) {
     return { error: result.error.code === '23505' ? '이미 사용 중인 상품 주소 또는 상품 코드입니다.' : '상품을 저장할 수 없습니다.' };
   }
-  revalidatePath('/products');
-  revalidatePath(`/products/${slug}`);
   revalidatePath('/professional');
   revalidatePath(`/professional/products/${slug}`);
   redirect('/admin/products?saved=1');
