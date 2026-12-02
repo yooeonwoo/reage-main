@@ -487,12 +487,9 @@
 // ─── DB 갤러리 게시물 로드 ───
 async function loadGalleryFromDB() {
   try {
-    const res = await fetch('/content/empty-list.json', {
-      credentials: 'include'
-    });
+    const res = await fetch('/api/content/gallery', { credentials: 'omit' });
     if (!res.ok) return;
-    const data = await res.json();
-    const posts = data[0]?.result?.data?.json?.items;
+    const { items: posts } = await res.json();
 
     const grid = document.getElementById('galleryGrid');
 
@@ -510,22 +507,23 @@ async function loadGalleryFromDB() {
     // DB 게시물을 기존 정적 콘텐츠 앞에 삽입
     const fragment = document.createDocumentFragment();
     posts.forEach((post, i) => {
-      const item = document.createElement('div');
+      const item = document.createElement('a');
       item.className = 'gallery-item stagger-card';
       item.setAttribute('data-category', 'db');
       item.setAttribute('data-id', post.id);
       item.style.transitionDelay = (i * 0.05) + 's';
       item.style.cursor = 'pointer';
       // DB 게시물은 상세 페이지로 이동
-      item.onclick = () => { window.location.href = '/gallery-detail.html?id=' + post.id; };
+      item.href = '/gallery-detail.html?id=' + encodeURIComponent(post.id);
+      item.setAttribute('aria-label', post.title);
       const coverImg = post.thumbnailUrl || post.thumbnail_url || post.coverImageUrl || post.cover_image_url;
       if (coverImg) {
         item.innerHTML = `
-          <div class="gallery-item-img" style="background-image:url('${coverImg}');background-size:cover;background-position:center;min-height:200px;">&nbsp;</div>
+          <div class="gallery-item-img" style="background-size:cover;background-position:center;min-height:200px;"></div>
           <div class="gallery-overlay">
             <div class="gallery-overlay-text">
               <div class="gallery-overlay-tag">${(post.category || 'GALLERY').toUpperCase()}</div>
-              <div class="gallery-overlay-title">${post.title}</div>
+              <div class="gallery-overlay-title"></div>
             </div>
           </div>`;
       } else {
@@ -534,10 +532,12 @@ async function loadGalleryFromDB() {
           <div class="gallery-overlay">
             <div class="gallery-overlay-text">
               <div class="gallery-overlay-tag">${(post.category || 'GALLERY').toUpperCase()}</div>
-              <div class="gallery-overlay-title">${post.title}</div>
+              <div class="gallery-overlay-title"></div>
             </div>
           </div>`;
       }
+      item.querySelector('.gallery-overlay-title').textContent = post.title;
+      if (coverImg) item.querySelector('.gallery-item-img').style.backgroundImage = 'url(' + JSON.stringify(coverImg) + ')';
       fragment.appendChild(item);
     });
     grid.insertBefore(fragment, grid.firstChild);

@@ -505,12 +505,9 @@
 // ─── DB 매거진 게시물 로드 ───
 async function loadMagazineFromDB() {
   try {
-    const res = await fetch('/content/empty-list.json', {
-      credentials: 'include'
-    });
+    const res = await fetch('/api/content/magazine', { credentials: 'omit' });
     if (!res.ok) return;
-    const data = await res.json();
-    const posts = data[0]?.result?.data?.json?.items;
+    const { items: posts } = await res.json();
 
     const grid = document.getElementById('articlesGrid');
 
@@ -527,12 +524,13 @@ async function loadMagazineFromDB() {
 
     const fragment = document.createDocumentFragment();
     posts.forEach((post, i) => {
-      const card = document.createElement('div');
+      const card = document.createElement('a');
       card.className = 'article-card stagger-card';
       card.setAttribute('data-category', 'db');
       card.style.transitionDelay = (i * 0.1) + 's';
       card.style.cursor = 'pointer';
-      card.onclick = () => { window.location.href = '/magazine-detail.html?id=' + post.id; };
+      card.href = '/magazine-detail.html?id=' + encodeURIComponent(post.id);
+      card.style.textDecoration = 'none';
       const dateStr = post.publishedAt || post.published_at || post.createdAt || post.created_at
         ? new Date(post.publishedAt || post.published_at || post.createdAt || post.created_at)
             .toLocaleDateString('ko-KR', { year: 'numeric', month: '2-digit', day: '2-digit' })
@@ -546,13 +544,21 @@ async function loadMagazineFromDB() {
         ai: '🤖 AI·기술', news: '📰 레아주 뉴스', general: 'MAGAZINE'
       }[post.category] || 'MAGAZINE';
       card.innerHTML = `
-        <div class="article-img" style="${coverImg ? `background-image:url('${coverImg}');background-size:cover;background-position:center;` : ''}">${coverImg ? '' : '📝'}</div>
+        <div class="article-img">${coverImg ? '' : '📝'}</div>
         <div class="article-body">
           <span class="article-category">${catLabel}</span>
-          <h3 class="article-title">${post.title}</h3>
-          ${excerptText ? `<p class="article-excerpt">${excerptText}</p>` : ''}
+          <h3 class="article-title"></h3>
+          ${excerptText ? '<p class="article-excerpt"></p>' : ''}
           <div class="article-meta"><span class="article-date">${dateStr}</span><span class="article-read">읽기 →</span></div>
         </div>`;
+      card.querySelector('.article-title').textContent = post.title;
+      if (excerptText) card.querySelector('.article-excerpt').textContent = excerptText;
+      if (coverImg) {
+        const photo = card.querySelector('.article-img');
+        photo.style.backgroundImage = 'url(' + JSON.stringify(coverImg) + ')';
+        photo.style.backgroundSize = 'cover';
+        photo.style.backgroundPosition = 'center';
+      }
       fragment.appendChild(card);
     });
     grid.insertBefore(fragment, grid.firstChild);

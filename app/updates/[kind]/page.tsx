@@ -3,6 +3,8 @@ import { StoreFrame } from '@/app/ui';
 import { contentModules, isContentModule } from '@/app/admin/modules';
 import { supabase } from '@/lib/supabase';
 import { isPublicImageUrl } from '@/lib/uploads';
+import { isEditorialKind } from '@/lib/public-content';
+import { renderContentBody } from '@/lib/render-content-body';
 
 export default async function UpdatesPage({ params, searchParams }: {
   params: Promise<{ kind: string }>;
@@ -20,7 +22,9 @@ export default async function UpdatesPage({ params, searchParams }: {
         <h2>{item.title}</h2>
         {item.summary && <p className="muted">{item.summary}</p>}
         {item.image_url && isPublicImageUrl(item.image_url) && <img className="product-image" src={item.image_url} alt={item.title} loading="lazy" />}
-        {item.body && <p className="details">{item.body}</p>}
+        {item.body && (isEditorialKind(kind)
+          ? <div className="details" dangerouslySetInnerHTML={{ __html: renderContentBody(item.body) }} />
+          : <p className="details">{item.body}</p>)}
         {item.link_url && isPublicImageUrl(item.link_url) && <a href={item.link_url}>관련 페이지</a>}
       </article>) : <p className="panel">등록된 콘텐츠가 없습니다.</p>}
     <div className="links">

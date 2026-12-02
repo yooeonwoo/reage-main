@@ -8,6 +8,7 @@ import { saveContent } from './actions';
 export type ContentRow = {
   id: string; title: string; summary: string; body: string; image_url: string | null;
   link_url: string | null; display_order: number; published: boolean;
+  gallery_images?: string[];
 };
 
 export function ContentForm({ module, item }: { module: ContentModule; item?: ContentRow }) {

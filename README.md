@@ -38,6 +38,8 @@ on conflict (user_id) do nothing;
 
 ## 카드 결제
 
+**후속 작업으로 보류** — 토스페이먼츠 API 키 설정과 실제 테스트 결제·부분/전액 환불 검증이 남아 있습니다. 프로젝트에서 남은 작업을 확인할 때 이 항목을 포함합니다.
+
 - 토스페이먼츠 개발자센터에서 같은 상점의 **API 개별 연동 키**를 사용합니다. `NEXT_PUBLIC_TOSS_CLIENT_KEY`, 서버 전용 `TOSS_SECRET_KEY`, `REAGE_PAYMENT_MODE=test`부터 설정합니다. 카드 운영 결제에는 일반결제 계약, 운영 키, HTTPS 사이트 주소, `REAGE_PAYMENT_MODE=live`가 필요합니다.
 - 서버 전용 `SUPABASE_SECRET_KEY`를 같은 `reage-main` 프로젝트의 키로 설정합니다. 결제 승인·환불 RPC는 서버만 실행할 수 있습니다.
 - `NEXT_PUBLIC_SITE_URL`을 구매자가 사용하는 주소와 맞춥니다. 토스 결제창은 `/payment/success`와 `/payment/fail`로 돌아옵니다. 결과가 불명확한 결제는 주문 상세에서 재확인합니다.

@@ -32,6 +32,7 @@ legend { padding: 0 .4rem; font-weight: 700; }
 .success { background: #e9f3ec; color: #18492b; }
 .pill { font-weight: 700; color: var(--wine); }
 .details { white-space: pre-wrap; overflow-wrap: anywhere; }
+.details img { max-width: 100%; height: auto; }
 .catalog { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); align-items: start; }
 .product-card { margin: 0; }
 .product-card h2 { margin: .85rem 0 .35rem; }

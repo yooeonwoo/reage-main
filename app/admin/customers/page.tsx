@@ -1,25 +1,95 @@
+import Link from 'next/link';
 import { requireAdmin } from '@/lib/supabase';
+import { AdminIcon } from '../icons';
 
-export default async function AdminCustomers({ searchParams }: { searchParams: Promise<{ q?: string; page?: string }> }) {
+const recentLimit = 10;
+const newMemberDays = 30;
+const dateTime = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul' });
+const recentFields = 'user_id,login_id,full_name,agreed_at';
+
+type RecentMember = { user_id: string; login_id: string; full_name: string; agreed_at: string };
+
+export default async function AdminCustomers() {
   const { db } = await requireAdmin();
-  const { q, page } = await searchParams;
-  const search = typeof q === 'string' ? q.trim().slice(0, 100) : '';
-  const index = Math.min(10000, Math.max(0, Number.parseInt(page ?? '0', 10) || 0));
-  let query = db.from('reage_members').select('user_id,login_id,full_name,member_type,agreed_at', { count: 'exact' })
-    .order('agreed_at', { ascending: false }).order('user_id').range(index * 20, index * 20 + 19);
-  if (search) query = query.ilike('full_name', `%${search.replace(/[\\%_]/g, '\\$&')}%`);
-  const { data, count, error } = await query;
-  const link = (pageIndex: number) => `?${new URLSearchParams({ q: search, page: String(pageIndex) })}`;
-  return <><h1>고객 현황</h1><section className="panel stack">
-    <form className="links"><label>이름<input name="q" defaultValue={search} /></label><button className="secondary">검색</button><a href="/admin/users">사업자 심사</a></form>
-    {error ? <p className="message error" role="alert">고객 정보를 불러올 수 없습니다.</p>
-      : !data.length ? <p>조회된 고객이 없습니다.</p>
-      : <div className="table-wrapper"><table><thead><tr>
-        {['이름','아이디','회원 유형','가입일'].map(label => <th scope="col" key={label}>{label}</th>)}
-      </tr></thead><tbody>{data.map(row => <tr key={row.user_id}>
-        <td>{row.full_name}</td><td>{row.login_id}</td><td>{row.member_type === 'business' ? '사업자' : '일반'}</td>
-        <td>{new Date(row.agreed_at).toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' })}</td>
-      </tr>)}</tbody></table></div>}
-    <div className="links">{index > 0 && <a href={link(index - 1)}>이전 목록</a>}{(count ?? 0) > (index + 1) * 20 && <a href={link(index + 1)}>다음 목록</a>}</div>
-  </section></>;
+  const newMemberCutoff = new Date(Date.now() - newMemberDays * 24 * 60 * 60 * 1000).toISOString();
+  const countMembers = () => db.from('reage_members').select('user_id', { count: 'exact', head: true });
+  const recentMembers = (type: 'general' | 'business') => db.from('reage_members').select(recentFields)
+    .eq('member_type', type).order('agreed_at', { ascending: false }).order('user_id').limit(recentLimit);
+  const [total, recent, business, pending, recentBusiness, recentGeneral] = await Promise.all([
+    countMembers(),
+    countMembers().gte('agreed_at', newMemberCutoff),
+    countMembers().eq('member_type', 'business'),
+    db.from('reage_business_applications').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
+    recentMembers('business'),
+    recentMembers('general'),
+  ]);
+  const metrics = [
+    { title: '신규 회원', mobileTitle: '신규회원', count: recent.count, unit: '명', description: `최근 ${newMemberDays}일 가입`, icon: 'customers' },
+    { title: '사업자 회원', count: business.count, unit: '명', description: '가입 유형이 사업자인 회원', icon: 'users', href: '/admin/users?type=business' },
+    { title: '사업자 승인 대기', mobileTitle: '승인검토대기', count: pending.count, unit: '건', description: '검토할 사업자 인증 신청', icon: 'notices', href: '/admin/users?status=pending' },
+    { title: '전체 회원', mobileTitle: 'TOTAL', count: total.count, unit: '명', description: '등록된 레아쥬 회원', icon: 'users', href: '/admin/users' },
+  ] as const;
+  const hasCountError = [total, recent, business, pending].some(result => result.error);
+
+  return (
+    <>
+      <div className="ops-title">
+        <div>
+          <h1>고객 대시보드</h1>
+          <p>신규 가입과 사업자 인증 대기 현황을 확인합니다.</p>
+        </div>
+        <Link className="button secondary" href="/admin/users">사용자 관리로 이동 <span aria-hidden="true">→</span></Link>
+      </div>
+      {hasCountError && <p className="message error" role="alert">일부 회원 지표를 불러오지 못했습니다.</p>}
+      <section className="ops-member-metrics" aria-label="고객 현황">
+        {metrics.map(metric => {
+          const contents = (
+            <>
+              <span className="ops-member-metric-label">
+                {'mobileTitle' in metric ? <>
+                  <span className="ops-desktop-only">{metric.title}</span>
+                  <span className="ops-mobile-only">{metric.mobileTitle}</span>
+                </> : metric.title}
+              </span>
+              <strong>{metric.count?.toLocaleString('ko-KR') ?? '—'} {metric.count !== null && <small>{metric.unit}</small>}</strong>
+              <span className="ops-member-metric-description">{metric.description}</span>
+              <span className="ops-card-icon"><AdminIcon name={metric.icon} /></span>
+            </>
+          );
+          return 'href' in metric
+            ? <Link key={metric.title} className="ops-member-metric" href={metric.href}>{contents}</Link>
+            : <div key={metric.title} className="ops-member-metric">{contents}</div>;
+        })}
+      </section>
+      <RecentMembers title="최근 가입 사업자 회원" members={recentBusiness.data} />
+      <RecentMembers title="최근 가입 일반 회원" members={recentGeneral.data} />
+    </>
+  );
+}
+
+function RecentMembers({ title, members }: { title: string; members: RecentMember[] | null }) {
+  return (
+    <section className="panel stack">
+      <div className="ops-list-heading">
+        <h2>{title}</h2>
+        {members && <span className="ops-status">{members.length}명 표시</span>}
+      </div>
+      {members === null ? <p className="message error" role="alert">최근 가입 회원을 불러오지 못했습니다.</p>
+        : members.length === 0 ? <p className="ops-list-empty">표시할 회원이 없습니다.</p>
+        : <div className="table-wrapper">
+          <table aria-label={title}>
+            <thead><tr>{['가입일시', '아이디', '이름'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
+            <tbody>
+              {members.map(member => (
+                <tr key={member.user_id}>
+                  <td>{dateTime.format(new Date(member.agreed_at))}</td>
+                  <td>{member.login_id}</td>
+                  <td>{member.full_name}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>}
+    </section>
+  );
 }

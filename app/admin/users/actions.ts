@@ -16,5 +16,6 @@ export async function reviewBusiness(_: FormState, form: FormData): Promise<Form
   const { data, error } = await db.rpc('reage_review_application', { application, decision, note });
   if (error) return { error: '심사 결과를 저장할 수 없습니다.' };
   revalidatePath('/admin/users');
+  if (data) revalidatePath('/admin/customers');
   return data ? { success: decision === 'approved' ? '승인했습니다.' : '반려했습니다.' } : { error: '이미 심사가 완료된 신청입니다.' };
 }

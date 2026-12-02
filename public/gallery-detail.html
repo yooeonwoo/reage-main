@@ -89,7 +89,7 @@
     .detail-content u { text-decoration: underline; }
     .detail-content s { text-decoration: line-through; }
     .detail-content blockquote { border-left: 4px solid var(--gold); padding: 12px 20px; margin: 1.2em 0; background: rgba(200,162,106,0.08); color: var(--muted); font-style: italic; border-radius: 0 8px 8px 0; }
-    .detail-content img { max-width: 100%; border-radius: 10px; margin: 1em 0; display: block; }
+    .detail-content img { max-width: 100%; height: auto; border-radius: 10px; margin: 1em 0; display: block; }
     .detail-content a { color: var(--wine); text-decoration: underline; }
     .detail-content hr { border: none; border-top: 1px solid var(--light-gray); margin: 2em 0; }
     .detail-content pre { background: #f4f4f4; border-radius: 6px; padding: 12px 16px; overflow-x: auto; font-size: 14px; margin: 1em 0; }
@@ -231,15 +231,13 @@ document.addEventListener('keydown', e => {
 // ─── 데이터 로드 ───────────────────────────────────────────────
 async function loadPost() {
   const params = new URLSearchParams(location.search);
-  const id = parseInt(params.get('id'));
+  const id = params.get('id');
   if (!id) { renderError('게시물 ID가 없습니다.'); return; }
 
   try {
-    const input = encodeURIComponent(JSON.stringify({ "0": { json: { id } } }));
-    const res = await fetch(`/content/empty-entry.json`, { credentials: 'include' });
+    const res = await fetch(`/api/content/gallery?id=${encodeURIComponent(id)}`, { credentials: 'omit' });
     if (!res.ok) throw new Error('Not found');
-    const data = await res.json();
-    const post = data[0]?.result?.data?.json;
+    const post = await res.json();
     if (!post) throw new Error('Post not found');
     renderPost(post);
   } catch(e) {
@@ -274,14 +272,14 @@ function renderPost(post) {
     // 단일 이미지 - 슬라이더 없음
     imageHtml = `
       <div class="single-cover">
-        <img src="${allImages[0].url}" alt="${escapeHtml(allImages[0].alt)}" />
+        <img src="${escapeHtml(allImages[0].url)}" alt="${escapeHtml(allImages[0].alt)}" />
       </div>
     `;
   } else {
     // 다중 이미지 - 슬라이더
     const slides = allImages.map((img, i) => `
       <div class="slide">
-        <img src="${img.url}" alt="${escapeHtml(img.alt)}" loading="${i === 0 ? 'eager' : 'lazy'}" />
+        <img src="${escapeHtml(img.url)}" alt="${escapeHtml(img.alt)}" loading="${i === 0 ? 'eager' : 'lazy'}" />
       </div>
     `).join('');
 
@@ -303,17 +301,18 @@ function renderPost(post) {
   }
 
   // 리치 에디터 HTML 콘텐츠인지 일반 텍스트인지 판별
-  const isHtmlContent = post.content && (post.content.trim().startsWith('<') || post.content.includes('<p>') || post.content.includes('<h'));
-  const contentHtml = post.content
-    ? `<div class="detail-content">${isHtmlContent ? post.content : escapeHtml(post.content).replace(/\n/g, '<br>')}</div>`
+  const contentHtml = post.bodyHtml
+    ? `<div class="detail-content">${post.bodyHtml}</div>`
     : '';
 
   document.getElementById('detail-content').innerHTML = `
     <div class="detail-tag">GALLERY</div>
     <h1 class="detail-title">${escapeHtml(post.title)}</h1>
+    ${post.subtitle ? `<p>${escapeHtml(post.subtitle)}</p>` : ''}
     <div class="detail-date">${dateStr}</div>
     ${imageHtml}
     ${contentHtml}
+    ${post.linkUrl ? `<a href="${escapeHtml(post.linkUrl)}">관련 링크</a>` : ''}
     <hr class="divider" />
     <div class="post-nav">
       <button class="post-nav-btn" onclick="history.back()">
