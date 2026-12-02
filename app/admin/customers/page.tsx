@@ -15,34 +15,36 @@ export default async function AdminCustomers() {
   const countMembers = () => db.from('reage_members').select('user_id', { count: 'exact', head: true });
   const recentMembers = (type: 'general' | 'business') => db.from('reage_members').select(recentFields)
     .eq('member_type', type).order('agreed_at', { ascending: false }).order('user_id').limit(recentLimit);
-  const [total, recent, business, pending, recentBusiness, recentGeneral] = await Promise.all([
+  const [total, recent, activity, pending, recentBusiness, recentGeneral] = await Promise.all([
     countMembers(),
     countMembers().gte('agreed_at', newMemberCutoff),
-    countMembers().eq('member_type', 'business'),
+    db.rpc('reage_customer_activity_counts').single<{ visited: number; withdrawn: number }>(),
     db.from('reage_business_applications').select('id', { count: 'exact', head: true }).eq('status', 'pending'),
     recentMembers('business'),
     recentMembers('general'),
   ]);
   const metrics = [
     { title: '신규 회원', mobileTitle: '신규회원', count: recent.count, unit: '명', description: `최근 ${newMemberDays}일 가입`, icon: 'customers' },
-    { title: '사업자 회원', count: business.count, unit: '명', description: '가입 유형이 사업자인 회원', icon: 'users', href: '/admin/users?type=business' },
-    { title: '사업자 승인 대기', mobileTitle: '승인검토대기', count: pending.count, unit: '건', description: '검토할 사업자 인증 신청', icon: 'notices', href: '/admin/users?status=pending' },
+    { title: '방문회원', count: activity.data?.visited ?? null, unit: '명', description: '로그인 이력이 있는 회원', icon: 'customers' },
+    { title: '탈퇴회원', desktopOnly: true, count: activity.data?.withdrawn ?? null, unit: '명', description: '탈퇴 상태가 기록된 회원', icon: 'user-x' },
+    { title: '사업자 승인 검토대기', mobileTitle: '승인검토대기', count: pending.count, unit: '명', description: '검토할 사업자 인증 신청', icon: 'notices', href: '/admin/users?status=pending' },
     { title: '전체 회원', mobileTitle: 'TOTAL', count: total.count, unit: '명', description: '등록된 레아쥬 회원', icon: 'users', href: '/admin/users' },
   ] as const;
-  const hasCountError = [total, recent, business, pending].some(result => result.error);
+  const hasCountError = [total, recent, activity, pending].some(result => result.error);
 
   return (
     <>
       <div className="ops-title">
         <div>
           <h1>고객 대시보드</h1>
-          <p>신규 가입과 사업자 인증 대기 현황을 확인합니다.</p>
+          <p>신규 가입, 방문, <span className="ops-desktop-only">탈퇴, </span>사업자 승인 대기 현황을 확인합니다.</p>
         </div>
         <Link className="button secondary" href="/admin/users">사용자 관리로 이동 <span aria-hidden="true">→</span></Link>
       </div>
       {hasCountError && <p className="message error" role="alert">일부 회원 지표를 불러오지 못했습니다.</p>}
       <section className="ops-member-metrics" aria-label="고객 현황">
         {metrics.map(metric => {
+          const className = 'desktopOnly' in metric ? 'ops-member-metric ops-desktop-only' : 'ops-member-metric';
           const contents = (
             <>
               <span className="ops-member-metric-label">
@@ -57,8 +59,8 @@ export default async function AdminCustomers() {
             </>
           );
           return 'href' in metric
-            ? <Link key={metric.title} className="ops-member-metric" href={metric.href}>{contents}</Link>
-            : <div key={metric.title} className="ops-member-metric">{contents}</div>;
+            ? <Link key={metric.title} className={className} href={metric.href}>{contents}</Link>
+            : <div key={metric.title} className={className}>{contents}</div>;
         })}
       </section>
       <RecentMembers title="최근 가입 사업자 회원" members={recentBusiness.data} />

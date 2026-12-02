@@ -2,16 +2,14 @@ import Link from 'next/link';
 import { requireAdmin } from '@/lib/supabase';
 import { UserMenu } from './user-menu';
 import { BusinessReviews } from './business-reviews';
+import { memberApprovalLabel, memberApprovalStatuses, memberFilters, memberQuery, type AdminDb, type MemberFilters } from './member-data';
 
 const pageSize = 20;
 const dateTime = new Intl.DateTimeFormat('ko-KR', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'Asia/Seoul' });
-type AdminDb = Awaited<ReturnType<typeof requireAdmin>>['db'];
-type MemberFilters = { q?: string; field?: string; type?: string };
-
 export default async function AdminUsersPage({ searchParams }: {
-  searchParams: Promise<MemberFilters & { status?: string; page?: string }>;
+  searchParams: Promise<MemberFilters & { status?: string; page?: string; application?: string }>;
 }) {
-  const [{ db }, { status, page, ...filters }] = await Promise.all([requireAdmin(), searchParams]);
+  const [{ db }, { status, page, application, ...filters }] = await Promise.all([requireAdmin(), searchParams]);
   const showReviews = typeof status === 'string';
   const index = Math.min(10000, Math.max(0, Number.parseInt(page ?? '0', 10) || 0));
 
@@ -25,30 +23,20 @@ export default async function AdminUsersPage({ searchParams }: {
         <Link href="/admin/users?status=pending" aria-current={showReviews ? 'page' : undefined}>사업자 심사</Link>
       </nav>
       <UserMenu showReviews={showReviews} />
-      {showReviews ? <BusinessReviews db={db} status={status} index={index} />
+      {showReviews ? <BusinessReviews db={db} status={status} application={application} index={index} />
         : <MemberList db={db} filters={filters} index={index} />}
     </>
   );
 }
 
 async function MemberList({ db, filters, index }: { db: AdminDb; filters: MemberFilters; index: number }) {
-  const search = typeof filters.q === 'string' ? filters.q.trim().slice(0, 80) : '';
-  const field = filters.field === 'login_id' ? 'login_id' : 'full_name';
-  const type = filters.type === 'general' || filters.type === 'business' ? filters.type : '';
+  const parsedFilters = memberFilters(filters);
+  const { search, field, type } = parsedFilters;
   const offset = index * pageSize;
-  let query = db.from('reage_members').select('user_id,login_id,full_name,member_type,agreed_at', { count: 'exact' })
-    .order('agreed_at', { ascending: false }).order('user_id').range(offset, offset + pageSize - 1);
-  if (search) query = query.ilike(field, `%${search.replace(/[\\%_]/g, '\\$&')}%`);
-  if (type) query = query.eq('member_type', type);
-
-  const { data, count, error } = await query;
-  const userIds = data?.map(member => member.user_id) ?? [];
-  const applications = userIds.length
-    ? await db.from('reage_business_applications').select('user_id,status')
-      .in('user_id', userIds).in('status', ['pending', 'approved'])
-    : null;
-  const statusByMember = new Map(applications?.data?.map(application => [application.user_id, application.status]));
-  const pageLink = (page: number) => `?${new URLSearchParams({ q: search, field, type, page: String(page) })}`;
+  const { data, count, error } = await memberQuery(db, parsedFilters).range(offset, offset + pageSize - 1);
+  const { statuses, error: approvalError } = await memberApprovalStatuses(db, data?.map(member => member.user_id) ?? []);
+  const query = { q: search, field, type };
+  const pageLink = (page: number) => `?${new URLSearchParams({ ...query, page: String(page) })}`;
 
   return (
     <>
@@ -74,8 +62,12 @@ async function MemberList({ db, filters, index }: { db: AdminDb; filters: Member
         </form>
       </section>
       <section className="panel stack">
-        <div className="ops-list-heading"><h2>사용자 목록</h2>{count !== null && <p>검색 결과 {count.toLocaleString('ko-KR')}명</p>}</div>
-        {applications?.error && <p className="message error" role="alert">사업자 승인 상태를 불러오지 못했습니다.</p>}
+        <div className="ops-list-heading">
+          <h2>사용자 목록</h2>
+          {count !== null && <p>검색 결과 {count.toLocaleString('ko-KR')}명</p>}
+          <a className="button secondary" href={`/admin/users/export?${new URLSearchParams(query)}`}>엑셀 다운로드</a>
+        </div>
+        {approvalError && <p className="message error" role="alert">사업자 승인 상태를 불러오지 못했습니다.</p>}
         {error ? <p className="message error" role="alert">사용자 목록을 불러오지 못했습니다.</p>
           : data.length === 0 ? <p className="ops-list-empty">표시할 사용자가 없습니다.</p>
           : <div className="table-wrapper">
@@ -83,15 +75,14 @@ async function MemberList({ db, filters, index }: { db: AdminDb; filters: Member
               <thead><tr>{['이름', '아이디', '회원 유형', '전문가몰 승인 상태', '가입일시'].map(label => <th scope="col" key={label}>{label}</th>)}</tr></thead>
               <tbody>
                 {data.map(member => {
-                  const status = statusByMember.get(member.user_id);
-                  const label = status === 'approved' ? '승인 완료' : status === 'pending' ? '심사 대기' : '미승인';
+                  const status = statuses.get(member.user_id);
                   return (
                     <tr key={member.user_id}>
                       <td>{member.full_name}</td>
                       <td>{member.login_id}</td>
                       <td>{member.member_type === 'business' ? '사업자 회원' : '일반 회원'}</td>
-                      <td>{applications?.error ? '—'
-                        : <span className="ops-status" data-tone={status === 'approved' ? 'success' : status === 'pending' ? 'warning' : undefined}>{label}</span>}</td>
+                      <td>{approvalError ? '—'
+                        : <span className="ops-status" data-tone={status === 'approved' ? 'success' : status === 'pending' ? 'warning' : undefined}>{memberApprovalLabel(status)}</span>}</td>
                       <td>{dateTime.format(new Date(member.agreed_at))}</td>
                     </tr>
                   );

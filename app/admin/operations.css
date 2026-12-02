@@ -92,7 +92,7 @@
 
 .ops-dashboard { padding: 24px; }
 .ops-dashboard-heading, .ops-title { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 32px; }
-.ops-dashboard-heading p, .ops-title p { color: var(--muted); margin: 4px 0 0; line-height: 1.5; }
+.ops-title p { color: var(--muted); margin: 4px 0 0; line-height: 1.5; }
 .ops-search { width: min(100%, 288px); position: relative; }
 .ops-search svg { width: 16px; height: 16px; position: absolute; left: 12px; top: 50%; transform: translateY(-50%); color: var(--wine); pointer-events: none; }
 .ops .ops-search input[type=search] { padding-left: 36px; }
@@ -238,8 +238,9 @@ a.ops-member-metric:hover { border-color: #b97d8a; }
 @media (width < 768px) {
   .ops .ops-desktop-only, .ops .ops-user-filters, .ops .ops-review-tabs,
   .ops-search, .ops-card .ops-manage, .ops-member-metric .ops-card-icon,
-  .ops-member-metric-description { display: none; }
+  .ops-member-metric-description, .ops-member-metric small { display: none; }
   .ops .ops-mobile-only { display: revert; }
+  .ops .ops-user-menu select { min-height: 44px; width: 100%; }
   .ops-card { position: relative; padding: 12px; }
   .ops-card h3 { margin-bottom: 0; font-size: 16px; overflow-wrap: anywhere; }
   .ops-card-link { display: block; position: absolute; inset: 0; border-radius: inherit; }
@@ -247,8 +248,9 @@ a.ops-member-metric:hover { border-color: #b97d8a; }
   .ops .ops-member-metric { grid-template-columns: minmax(0, 1fr); padding: 12px; }
   .ops-workspace { width: 100%; }
   .ops-dashboard { padding: 6px 0; }
-  .ops-dashboard-heading { flex-direction: column; align-items: stretch; }
-  .ops-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .ops-dashboard-heading { margin-bottom: 20px; }
+  .ops-groups { gap: 28px; }
+  .ops-cards { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   .ops-card, .ops-nav-trigger svg, .ops-manage span { transition: none; }

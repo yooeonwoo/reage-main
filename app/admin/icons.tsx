@@ -12,6 +12,7 @@ const icons = {
   coupons: 'M3 6h18v4a2 2 0 0 0 0 4v4H3v-4a2 2 0 0 0 0-4V6Zm12 0v2m0 3v2m0 3v2',
   customers: 'M2 12h4l3-8 5 16 3-8h5',
   users: 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2m20 0v-2a4 4 0 0 0-3-4m-3-11a4 4 0 0 1 0 8m-3-4a4 4 0 1 1-8 0 4 4 0 0 1 8 0Z',
+  'user-x': 'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M13 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm4 2 5 5m0-5-5 5',
   instructors: 'm2 9 10-5 10 5-10 5-10-5Zm4 2v5c3 3 9 3 12 0v-5m4-2v6',
   notices: 'M3 10v4h5l11 5V5L8 10H3Zm4 4 2 6h3l-2-5m12-4v2',
   magazine: 'M5 4h15v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7h2m0 9V4m4 4h7m-7 4h7m-7 4h4',
