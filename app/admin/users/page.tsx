@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { requireAdmin } from '@/lib/supabase';
+import { AdminIcon } from '../icons';
 import { UserMenu } from './user-menu';
 import { BusinessReviews } from './business-reviews';
 import { memberApprovalLabel, memberApprovalStatuses, memberFilters, memberQuery, type AdminDb, type MemberFilters } from './member-data';
@@ -45,6 +46,7 @@ async function MemberList({ db, filters, index }: { db: AdminDb; filters: Member
         <form className="ops-filters" action="/admin/users">
           <label>검색 기준
             <select name="field" defaultValue={field}>
+              {field === 'all' && <option value="all">이름 또는 아이디</option>}
               <option value="full_name">이름</option>
               <option value="login_id">아이디</option>
             </select>
@@ -61,6 +63,17 @@ async function MemberList({ db, filters, index }: { db: AdminDb; filters: Member
           {(search || type || field !== 'full_name') && <Link className="button secondary" href="/admin/users">초기화</Link>}
         </form>
       </section>
+      <form className="ops-mobile-only ops-mobile-user-search" action="/admin/users" role="search" aria-label="사용자 검색">
+        <input type="hidden" name="field" value="all" />
+        <label htmlFor="mobile-member-search">검색어</label>
+        <div>
+          <input id="mobile-member-search" type="search" name="q" maxLength={80} defaultValue={search}
+            placeholder="이름 또는 아이디 검색" enterKeyHint="search" />
+          <button className="ops-icon-button" type="submit" aria-label="검색">
+            <AdminIcon name="search" />
+          </button>
+        </div>
+      </form>
       <section className="panel stack">
         <div className="ops-list-heading">
           <h2>사용자 목록</h2>

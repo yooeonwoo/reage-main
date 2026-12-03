@@ -18,14 +18,22 @@ export function reviewMembers(db: AdminDb, userIds: string[]) {
 export function memberFilters({ q, field, type }: MemberFilters) {
   return {
     search: typeof q === 'string' ? q.trim().slice(0, 80) : '',
-    field: field === 'login_id' ? 'login_id' : 'full_name',
+    field: field === 'login_id' || field === 'all' ? field : 'full_name',
     type: type === 'general' || type === 'business' ? type : '',
   } as const;
 }
 
 export function memberQuery(db: AdminDb, { search, field, type }: ReturnType<typeof memberFilters>) {
   let query = db.from('reage_members').select('user_id,login_id,full_name,member_type,agreed_at', { count: 'exact' });
-  if (search) query = query.ilike(field, `%${search.replace(/[\\%_]/g, '\\$&')}%`);
+  if (search) {
+    const pattern = `%${search.replace(/[\\%_]/g, '\\$&')}%`;
+    if (field === 'all') {
+      const quoted = `"${pattern.replace(/["\\]/g, '\\$&')}"`;
+      query = query.or(`full_name.ilike.${quoted},login_id.ilike.${quoted}`);
+    } else {
+      query = query.ilike(field, pattern);
+    }
+  }
   if (type) query = query.eq('member_type', type);
   return query.order('agreed_at', { ascending: false }).order('user_id');
 }
